@@ -714,6 +714,112 @@ window.PORTFOLIO = {
           "url": "assets/docs/EEG_Decoder_Lab_Report.pdf"
         }
       ]
+    },
+    {
+      "id": "dodgeball-drone",
+      "title": "Dodgeball Drone",
+      "kicker": "A Tello that follows me, sidesteps a thrown ball, then goes back to following me.",
+      "status": "wip",
+      "statusLine": "Just started. Stage 1, a color ball tracker on my webcam. Nothing flown yet.",
+      "year": "2026",
+      "tags": [
+        "Computer vision",
+        "Event cameras",
+        "DJI Tello"
+      ],
+      "summary": "Skydio's own help pages say its obstacle avoidance does not detect moving objects. This project is a small version of that gap. A DJI Tello spots a thrown soft ball, estimates time to contact from how fast the ball grows in the image, and sidesteps. It builds on my article on why autonomous drones are slower than human pilots, where perception delay was the main bottleneck. Offline, I will compare this frame-based warning against an emulated event camera.",
+      "built": [
+        "A six-stage plan, from a webcam ball tracker to the event comparison, with a safety checklist.",
+        "A measurement plan: video latency, time-to-contact error, dodge success rate, false alarms."
+      ],
+      "caveatTitle": "Honest limits",
+      "caveats": [
+        "I do not own an event camera. Real ones cost about EUR 1,400 to 2,900 and up, so events will be emulated from 240 fps phone video.",
+        "Emulated events cannot beat the camera's frame rate. The comparison is about the algorithm, not sensor speed.",
+        "Live dodges are planned for slow soft throws at 2 to 4 m. A ball thrown from 7 to 10 m is only a few pixels wide on the Tello (my estimate), so that range is tested offline on phone video only.",
+        "Other labs have already shown event cameras dodging obstacles. This is a small student measurement, not a new result."
+      ],
+      "hardest": {
+        "title": "Latency decides whether the dodge is possible",
+        "body": "A dodge has to fit detection, video delay and the sidestep inside the ball's flight time. I have not measured the Tello's video delay yet, so measuring it comes before any flight."
+      },
+      "next": [
+        "Run the ball tracker on the webcam and tune the color range.",
+        "Estimate time to contact and check it against a real throw.",
+        "Measure the Tello's video latency.",
+        "Add the sidestep and the follow-me state machine.",
+        "Compare frame-based and emulated-event warning times on 240 fps video."
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/srijansworks/dodgeball-drone"
+        },
+        {
+          "label": "The study (Science Robotics, 2020)",
+          "url": "https://doi.org/10.1126/scirobotics.aaz9712"
+        },
+        {
+          "label": "My article on drone speed bottlenecks (Medium)",
+          "url": "https://medium.com/@srijansaha.work/why-flies-are-more-efficient-than-autonomous-drones-4d31283cb369"
+        }
+      ],
+      "explainer": [
+        {
+          "title": "The study behind it",
+          "paras": [
+            "This project is inspired by \"Dynamic obstacle avoidance for quadrotors with event cameras\" (Falanga, Kleber and Scaramuzza, Science Robotics, 2020). In that study a quadrotor with a real event camera dodged balls thrown at it, and the authors reported about 3.5 ms of perception latency, far below the 20 to 40 ms of conventional camera pipelines.",
+            "I am borrowing the question, not the result. Their team used a real event sensor and a purpose-built drone. I have a $100 Tello and a webcam, so I will build the frame-based version first and measure how late it is. Then I will emulate events from high frame rate video and test whether the same idea would warn earlier."
+          ],
+          "list": [
+            "What I copy: the task (a thrown ball, a drone that has to react in time) and the focus on perception latency.",
+            "What I cannot copy: the event sensor. Emulated events from a camera cannot be faster than that camera.",
+            "What I can add: a measured, honest comparison of frame-based and emulated-event warning time, including where each one fails."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "flyby-change-detection",
+      "title": "Flyby Change Detection",
+      "kicker": "Fly a cheap drone over a site twice and find what changed, with no GPS.",
+      "status": "planned",
+      "statusLine": "Planned. Scope written, nothing flown yet.",
+      "year": "2026",
+      "tags": [
+        "3D mapping",
+        "GPS-denied",
+        "Computer vision"
+      ],
+      "summary": "A pilot flies a slow pass over a yard or garage with a toy-class drone (an ASC-2400 with 720p video). Software builds a 3D map from the video alone. A second pass is localized against that map without GPS, and the computer reports what changed and where, in meters. It models GPS-denied navigation and the \"what is new since the last patrol\" check used in perimeter security.",
+      "built": [
+        "A scope, a six-stage plan and safety rules."
+      ],
+      "caveatTitle": "Honest limits",
+      "caveats": [
+        "720p video with rolling shutter may be too poor to map. I have not tested this.",
+        "Plain surfaces break the method, so it needs a textured area.",
+        "I expect rough accuracy, not survey grade. I will report the measured error against a tape measure.",
+        "The drone is flown by hand and the computer never controls it. I check its weight and drone rules before flying."
+      ],
+      "hardest": {
+        "title": "Whether toy-drone video can be mapped at all",
+        "body": "The first check is a no-flight test: walk a yard with a phone, build a map from the video, and see if the camera path comes back."
+      },
+      "next": [
+        "Check that the drone app saves clips I can move to my laptop.",
+        "Build a map from a phone walk video as a no-flight test.",
+        "Fix scale from one tape-measured distance.",
+        "Fly pass 1, build the map, fly pass 2 after moving props, and score the changes."
+      ],
+      "evidence": [],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/srijansworks/flyby-change-detection"
+        }
+      ]
     }
   ],
   "beyond": {
