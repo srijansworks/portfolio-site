@@ -657,6 +657,63 @@ window.PORTFOLIO = {
       ],
       "evidence": [],
       "links": []
+    },
+    {
+      "id": "eeg-decoder-lab",
+      "title": "EEG Decoder Lab",
+      "kicker": "Reading imagined left vs right hand movement from brain signals, then deciding if it's safe to ship.",
+      "status": "closed",
+      "statusLine": "Completed TKS lab with Aariv Aggarwal. Recorded data and an in-browser decoder, no hardware.",
+      "year": "2026",
+      "tags": [
+        "Brain-computer interfaces",
+        "Python",
+        "Signal processing",
+        "TKS lab"
+      ],
+      "summary": "A TKS Innovate lab on real EEG recordings (BCI Competition IV, dataset 2a). I built a decoder (common spatial patterns plus linear discriminant analysis) that tells imagined left-hand from right-hand movement, ran three one-change experiments, then tested it against a product spec for patients. Written up as a lab report with my partner Aariv Aggarwal.",
+      "built": [
+        "A decoder that got 97% of 144 trials right on one volunteer (95% range 92 to 99%, coin flip is 50%).",
+        "Three one-change experiments: a narrower filter kept 97%, only C3 and C4 dropped to 88%, and only the back of the head dropped to 80%.",
+        "A sealed-test ship decision for Patient A: 92% correct moves (44 of 48), 19% moves on its own, 1.5 s decisions, 13 electrodes."
+      ],
+      "caveats": [
+        "One volunteer for the experiments, 144 trials, recorded offline from healthy people. It says nothing yet about patients.",
+        "The sealed test only had 48 trials. It scored higher than my practice runs, so one test cannot say whether that was luck.",
+        "Patient A's 19% false activation is 1 point under the 20% limit: fine for a game, not for a wheelchair.",
+        "Patients B, C and D did not meet the spec in practice tests (I only ran the sealed test for Patient A)."
+      ],
+      "hardest": {
+        "title": "Deciding what the numbers do and don't prove",
+        "body": "A sealed test that scores higher than practice looks good but is the opposite of what signal drift should do. With 48 trials I can't tell luck from a real effect, so the report says so instead of claiming the decoder is ready."
+      },
+      "next": [
+        "Train on day 1 and test on day 2 using MOABB and Google Colab, to measure drift properly.",
+        "Find out why Patient D scores below chance."
+      ],
+      "evidence": [
+        {
+          "type": "image",
+          "src": "assets/media/eeg-decoder-lab-fig1.png",
+          "caption": "Figure 1. Clean 8 to 30 Hz band: the rhythm is weaker on the side opposite the imagined hand."
+        },
+        {
+          "type": "image",
+          "src": "assets/media/eeg-decoder-lab-fig2.png",
+          "caption": "Figure 2. Best run: 97% (139 of 144). Red marks are wrong guesses."
+        },
+        {
+          "type": "image",
+          "src": "assets/media/eeg-decoder-lab-fig3.png",
+          "caption": "Figure 3. All runs with 95% ranges."
+        }
+      ],
+      "links": [
+        {
+          "label": "Read the lab report (PDF)",
+          "url": "assets/docs/EEG_Decoder_Lab_Report.pdf"
+        }
+      ]
     }
   ],
   "beyond": {
