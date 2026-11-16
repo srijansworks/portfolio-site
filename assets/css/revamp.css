@@ -55,3 +55,5 @@ html{scroll-padding-top:110px}body{font-size:16px}.site-header{position:sticky;t
 @media(prefers-reduced-motion:reduce){.hero-dot{animation:none!important;opacity:.12;box-shadow:inset 0 0 0 1.5px #37cf9c}}
 .preview--pan-tilt-tracking-rig{height:auto;min-height:0;aspect-ratio:1.1}.preview--pan-tilt-tracking-rig>video{object-fit:contain;background:#111917}.card-progress{display:grid;gap:10px;margin:16px 0 0;padding-top:15px;border-top:1px solid var(--line)}.card-progress dt{font-size:11px;font-weight:700;color:var(--teal)}.card-progress dd{font-size:12px;line-height:1.65;margin:3px 0 0;color:var(--soft)}
 .hero-copy{z-index:2}.hero-visit-note{z-index:4}.name-i.is-lamp-letter .name-i.is-lamp-letter @media(prefers-reduced-motion:reduce){}
+.preview--buildbase>img{object-position:center}
+.preview--eeg-decoder-lab>img{object-fit:contain;background:#fff}
