@@ -17,10 +17,10 @@
   window.scrollTo(0, 0);
 
   var PER = 0.9;    /* viewport heights of scrolling per unit of p */
-  var END = 15.2;   /* last value of p */
+  var END = 17.0;   /* last value of p */
 
   /* where the lens flythrough happens */
-  var FLASH = { a: 13.7, peak: 14.15, b: 14.6 };
+  var FLASH = { a: 15.5, peak: 15.95, b: 16.4 };
 
   var rig = $('#rig'), glasses = $('#glasses'), gloss = $('#gloss'), glow = $('#glow');
   var veil = $('#veil'), flash = $('#flash'), waves = $$('#waves i');
@@ -67,11 +67,13 @@
     { p: 7.1,  x: 34, y: -31, z: -150, rx: 8,  ry: -36, rz: -6, s: 0.42 },
     { p: 8.0,  x: 34, y: -31, z: -150, rx: 10, ry: -26, rz: -4, s: 0.42 },
     { p: 9.6,  x: 34, y: -31, z: -150, rx: 10, ry: -30, rz: -5, s: 0.42 },
-    { p: 12.9, x: 34, y: -31, z: -150, rx: 10, ry: -28, rz: -5, s: 0.42 },
-    { p: 13.5, x: 6,  y: 0,   z: 0,    rx: 4,  ry: -12, rz: -2, s: 1.15 },
-    { p: 14.1, x: 0,  y: 0,   z: 520,  rx: 0,  ry: 0,   rz: 0,  s: 3.0 },
-    { p: 14.16, x: 34, y: -31, z: -150, rx: 10, ry: -28, rz: -5, s: 0.42 },
-    { p: 15.2, x: 34, y: -31, z: -150, rx: 10, ry: -30, rz: -5, s: 0.42 }
+    { p: 11.0, x: 34, y: -31, z: -150, rx: 8,  ry: -36, rz: -6, s: 0.42 },
+    { p: 12.7, x: 34, y: -31, z: -150, rx: 10, ry: -24, rz: -4, s: 0.42 },
+    { p: 14.7, x: 34, y: -31, z: -150, rx: 10, ry: -28, rz: -5, s: 0.42 },
+    { p: 15.3, x: 6,  y: 0,   z: 0,    rx: 4,  ry: -12, rz: -2, s: 1.15 },
+    { p: 15.9, x: 0,  y: 0,   z: 520,  rx: 0,  ry: 0,   rz: 0,  s: 3.0 },
+    { p: 15.96, x: 34, y: -31, z: -150, rx: 10, ry: -28, rz: -5, s: 0.42 },
+    { p: 17.0, x: 34, y: -31, z: -150, rx: 10, ry: -30, rz: -5, s: 0.42 }
   ];
   var KEYS = ['x', 'y', 'z', 'rx', 'ry', 'rz', 's'];
 
@@ -247,9 +249,9 @@
 
   /* ---------- HUD ---------- */
 
-  var STARTS = [-99, 0.9, 3.6, 5.5, 8.9, 10.9, 13.9];
-  var DOT_STOPS = [0, 1.45, 4.5, 6.4, 10.05, 11.9, 14.7];
-  var KEY_STOPS = [0, 1.45, 2.05, 2.65, 4.5, 6.25, 6.75, 7.25, 7.75, 10.05, 11.9, 14.7];
+  var STARTS = [-99, 0.9, 3.6, 5.5, 8.9, 12.7, 15.7];
+  var DOT_STOPS = [0, 1.45, 4.5, 6.4, 10.2, 13.7, 16.5];
+  var KEY_STOPS = [0, 1.45, 2.05, 2.65, 4.5, 6.25, 6.75, 7.25, 7.75, 9.85, 10.35, 10.85, 11.35, 13.7, 16.5];
   $('#cAll').textContent = '0' + STARTS.length;
   var dots = DOT_STOPS.map(function (stop, i) {
     var b = document.createElement('button');
@@ -306,14 +308,14 @@
       for (j = i + 1; j < n; j++) {
         var dx = xs[i] - xs[j], dy = ys[i] - ys[j], d = dx * dx + dy * dy;
         if (d < lim * lim) {
-          ctx.strokeStyle = 'rgba(23,92,211,' + (0.16 * (1 - Math.sqrt(d) / lim)).toFixed(3) + ')';
+          ctx.strokeStyle = 'rgba(236,106,99,' + (0.16 * (1 - Math.sqrt(d) / lim)).toFixed(3) + ')';
           ctx.beginPath(); ctx.moveTo(xs[i], ys[i]); ctx.lineTo(xs[j], ys[j]); ctx.stroke();
         }
       }
     }
     for (i = 0; i < n; i++) {
       a = pts[i];
-      ctx.fillStyle = a.b ? 'rgba(23,92,211,' + (0.25 + a.z * 0.4).toFixed(2) + ')' : 'rgba(3,5,11,' + (0.1 + a.z * 0.22).toFixed(2) + ')';
+      ctx.fillStyle = a.b ? 'rgba(236,106,99,' + (0.25 + a.z * 0.4).toFixed(2) + ')' : 'rgba(21,19,15,' + (0.1 + a.z * 0.22).toFixed(2) + ')';
       ctx.beginPath(); ctx.arc(xs[i], ys[i], (0.8 + a.z * 1.6) * DPR, 0, 6.2832); ctx.fill();
     }
   }
@@ -409,11 +411,15 @@
 
   var ready = [document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve(),
     front.decode ? front.decode().catch(function () {}) : Promise.resolve()];
+  /* the opening screen (intro.js) fires scene:lift as its curtain rises; the hero waits for it */
+  var holding = document.documentElement.classList.contains('intro-on');
+  function begin(delay) { setTimeout(function () { if (!started) { started = true; t0 = performance.now(); } }, delay); }
   Promise.all(ready).then(function () {
     layoutRails();
-    setTimeout(function () { started = true; t0 = performance.now(); }, 250);
+    if (!holding) begin(250);
   });
-  setTimeout(function () { if (!started) { started = true; t0 = performance.now(); } }, 2500);
+  if (holding) window.addEventListener('scene:lift', function () { begin(220); }, { once: true });
+  else setTimeout(function () { if (!started) { started = true; t0 = performance.now(); } }, 2500);
 
   /* handy for testing: window.__scene.jump(6.4) */
   window.__scene = { jump: function (p) { window.scrollTo(0, p * window.innerHeight * PER); cur = window.scrollY; }, intro: function () { return intro; } };

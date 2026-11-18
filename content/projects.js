@@ -132,16 +132,16 @@ window.PORTFOLIO = {
       "id": "scene",
       "page": "scene.html",
       "title": "Scene",
-      "kicker": "A second brain that sees what you see, and hears what you hear.",
+      "kicker": "Smart glasses that see, hear, run your errands, and always ask first.",
       "status": "wip",
-      "statusLine": "In progress. Follow-through tested with staged conversations.",
+      "statusLine": "Hackathon build. Demoed with staged data and Stripe test mode.",
       "year": "2026",
       "tags": [
         "AI agents",
-        "Gemini 4 Argon",
-        "Wearables"
+        "Wearables",
+        "Meta Ray-Ban"
       ],
-      "summary": "Scene is a wearable assistant we're building to help people remember conversations and act on what they promised. I built the Follow-Through agent using Gemini 4 Argon to find commitments and prepare actions for review.",
+      "summary": "Scene is a second brain with hands: smart glasses that see and hear, run errands like ordering food, and ask before they act. Built at VexoHacks 2026 with Nayan Vangala, using Gemini, OpenAI, ElevenLabs and Stripe (test mode). The page walks through how it works and how the SwiftUI phone app talks to the backend.",
       "built": [
         "An agent that finds commitments in transcripts, cites the relevant quotes, and drafts emails, replies, calendar items, and to-dos.",
         "An approval step that opens email or calendar drafts for review and saves approved to-dos."
@@ -153,7 +153,7 @@ window.PORTFOLIO = {
       "links": [
         {
           "label": "Team code on GitHub",
-          "url": "https://github.com/NayanVangala/argon4hack"
+          "url": "https://github.com/NayanVangala/vexohacks"
         }
       ]
     },

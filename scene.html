@@ -4,13 +4,31 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Scene | Srijan Saha</title>
-<meta name="description" content="Scene: smart glasses that remember what you said, then help you follow through. I built the Follow-Through agent with Gemini 4 Argon.">
-<meta name="theme-color" content="#f7f9ff">
+<meta name="description" content="Scene: a second brain with hands. Smart glasses that see, hear, run your errands, and always ask first. Built at VexoHacks 2026, with a look inside the phone app.">
+<meta name="theme-color" content="#E6E3D8">
 <link rel="preload" href="assets/scene/manrope-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/scene/scene.css">
+<script>document.documentElement.classList.add("intro-on","intro-lock")</script>
 </head>
 <body>
 <nav class="scene-contact-strip" aria-label="Contact links"><a href="https://github.com/srijansworks" target="_blank" rel="noopener">GitHub ↗</a><a href="https://www.linkedin.com/in/srijan-saha-800723432/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="mailto:srijansaha.work@gmail.com">Email ↗</a><a href="tel:+15103596679">510 359 6679 ↗</a></nav>
+
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="icurtain">
+    <svg class="istar" viewBox="0 0 120 120" focusable="false"><path d="M60 2 C65 40 80 55 118 60 C80 65 65 80 60 118 C55 80 40 65 2 60 C40 55 55 40 60 2 Z"/></svg>
+    <div class="istack">
+      <span class="iw"><span class="in"><span class="d">Listen</span><span class="b" aria-hidden="true">Listen</span></span></span>
+      <span class="iw"><span class="in"><span class="d">Understand</span><span class="b" aria-hidden="true">Understand</span></span></span>
+      <span class="iw"><span class="in"><span class="d">Remember</span><span class="b" aria-hidden="true">Remember</span></span></span>
+      <span class="iw"><span class="in"><span class="d">Order</span><span class="b" aria-hidden="true">Order</span></span></span>
+      <span class="iw"><span class="in"><span class="d">Draft</span><span class="b" aria-hidden="true">Draft</span></span></span>
+      <span class="iw"><span class="in"><span class="d">Pay</span><span class="b" aria-hidden="true">Pay</span></span></span>
+      <span class="iw"><span class="in"><span class="d">Ask first</span><span class="b" aria-hidden="true">Ask first</span></span></span>
+      <span class="iw big"><span class="in"><span class="d">Scene.</span><span class="b" aria-hidden="true">Scene.</span></span></span>
+    </div>
+    <span class="iskip">Press any key to skip</span>
+  </div>
+</div>
 
 <canvas id="fx" aria-hidden="true"></canvas>
 
@@ -36,31 +54,31 @@
 
   <!-- 01 hero -->
   <section class="slide s0" data-in="-1,-0.5" data-out="0.35,0.95">
-    <p class="sub kick" data-u="words">Built at the Gemini 4 Argon hackathon</p>
+    <p class="sub kick" data-u="words">Built at VexoHacks for Meta Ray&#8209;Ban Display</p>
     <h1 class="title" data-u="chars" aria-label="Scene.">SCENE<span class="dot">.</span></h1>
-    <p class="sub tag" data-u="words">A second brain that sees what you see, and hears what you hear.</p>
+    <p class="sub tag" data-u="words">A second brain with hands.</p>
     <div class="team" data-u="block">
-      <b>I built the Follow&#8209;Through agent</b>
-      <span>with Gemini 4 Argon</span>
+      <b>See it. Say it. Scene does it.</b>
+      <span>Gemini &middot; OpenAI &middot; ElevenLabs &middot; Stripe</span>
     </div>
   </section>
 
   <!-- 02 how it works -->
   <section class="slide s1" data-in="0.55,1.2" data-out="3.05,3.55">
     <p class="eyebrow" data-u="words">01 / How it works</p>
-    <h2 class="head" data-u="words">From conversation to follow&#8209;through.</h2>
+    <h2 class="head" data-u="words">From what you see to what gets done.</h2>
     <ol class="steps">
       <li class="step" data-u="step" data-act="1.1">
         <span class="num">01</span>
-        <div><h3 class="sub">Capture</h3><p>Glasses capture video and audio from conversations.</p></div>
+        <div><h3 class="sub">Capture</h3><p>The glasses stream video and audio to your phone, and on to Scene.</p></div>
       </li>
       <li class="step" data-u="step" data-act="1.65">
         <span class="num">02</span>
-        <div><h3 class="sub">Understand</h3><p>Argon reads the transcript. The goal is for it to read the video too: whiteboards, slides, notes.</p></div>
+        <div><h3 class="sub">Understand</h3><p>Gemini reads every frame and hears your speech. OpenAI turns it into promises, money owed and meeting notes.</p></div>
       </li>
       <li class="step" data-u="step" data-act="2.2">
         <span class="num">03</span>
-        <div><h3 class="sub">Act</h3><p>Agents draft the email, event, or to&#8209;do. You approve each one.</p></div>
+        <div><h3 class="sub">Act</h3><p>Scene drafts the email, Slack message, order or payment. You pinch to send.</p></div>
       </li>
     </ol>
     <div class="rail"><b></b></div>
@@ -73,15 +91,15 @@
       </div>
       <div class="panel p-und">
         <span class="label">Example</span>
-        <p class="quote">&ldquo;I'll send you the deck by <mark>2 PM</mark>.&rdquo;</p>
-        <div class="found"><span>Promise found</span><b>Send the deck</b><em>2 PM</em></div>
+        <p class="quote">&ldquo;I'll send you the deck by <mark>4 PM</mark>.&rdquo;</p>
+        <div class="found"><span>Promise found</span><b>Send the deck</b><em>4 PM</em></div>
       </div>
       <div class="panel p-act">
         <span class="label">Waiting for you</span>
         <ul>
-          <li><span>Email Maya the deck</span><b>Approve</b></li>
-          <li><span>Schedule check&#8209;in on Google Calendar</span><b>Approve</b></li>
-          <li><span>Add &ldquo;send the deck&rdquo; to your to&#8209;do list</span><b>Approve</b></li>
+          <li><span>Email Maya the deck</span><b>Send</b></li>
+          <li><span>Slack Maya: running ten minutes late</span><b>Send</b></li>
+          <li><span>Pay $13.18 for the McDonald&rsquo;s order</span><b>Pay</b></li>
         </ul>
       </div>
     </div>
@@ -97,145 +115,194 @@
       <div class="flow" aria-hidden="true"><i></i></div>
       <article class="card" data-u="card">
         <span class="num" data-u="words">Glasses</span>
-        <p data-u="words">Ray&#8209;Ban Meta glasses capture video and audio.</p>
+        <p data-u="words">Ray&#8209;Ban Meta captures what you see and hear. The Neural Band carries your pinch.</p>
       </article>
       <article class="card" data-u="card">
         <span class="num" data-u="words">iPhone bridge</span>
-        <p data-u="words">A Swift app cuts the stream into 30 second chunks and uploads them. It holds chunks if you go offline.</p>
+        <p data-u="words">A Swift app streams frames and audio to the backend, and plays Scene&rsquo;s voice back through the glasses.</p>
       </article>
       <article class="card" data-u="card">
         <span class="num" data-u="words">Backend</span>
-        <p data-u="words">Python. Whisper writes the transcript, Gemini 4 Argon reads each chunk, and every chunk is stored as a scene.</p>
+        <p data-u="words">Python and FastAPI. Gemini sees, hears and plans, OpenAI understands, ElevenLabs speaks, Stripe pays.</p>
       </article>
       <article class="card" data-u="card">
         <span class="num" data-u="words">App and lens</span>
-        <p data-u="words">A SwiftUI phone app, plus a small web view for the glasses display. Ask a question, approve a follow&#8209;up.</p>
+        <p data-u="words">A phone app and a web app on the Ray&#8209;Ban Display: what needs you, what Scene did today, your notes.</p>
       </article>
     </div>
   </section>
 
-  <!-- 04 the follow-through agent -->
+  <!-- 04 the errand agent -->
   <section class="slide s3" data-in="5.2,5.85" data-out="8.6,9.1">
-    <p class="eyebrow" data-u="words">03 / The part I built</p>
-    <h2 class="head" data-u="words">The Follow&#8209;Through agent.</h2>
+    <p class="eyebrow" data-u="words">03 / The errand agent</p>
+    <h2 class="head" data-u="words">&ldquo;Order me a Big&nbsp;Mac.&rdquo;</h2>
     <ol class="steps">
       <li class="step" data-u="step" data-act="5.9">
         <span class="num">01</span>
-        <div><h3 class="sub">Find</h3><p>Argon reads the conversation and lists every promise, each with the exact quote.</p></div>
+        <div><h3 class="sub">Find</h3><p>Gemini with Google Maps finds the nearest McDonald&rsquo;s from where you are.</p></div>
       </li>
       <li class="step" data-u="step" data-act="6.4">
         <span class="num">02</span>
-        <div><h3 class="sub">Prove</h3><p>Code checks each quote against the transcript. No match means no draft, only a flag for review.</p></div>
+        <div><h3 class="sub">Check</h3><p>Gemini with Google Search reads the live menu. Only items on that menu can be ordered.</p></div>
       </li>
       <li class="step" data-u="step" data-act="6.9">
         <span class="num">03</span>
-        <div><h3 class="sub">Draft</h3><p>It writes the email, reply, calendar event, or to&#8209;do. If a deadline changed, it uses the latest one.</p></div>
+        <div><h3 class="sub">Order</h3><p>It builds the cart from what you say. The total is computed in code, not by the model.</p></div>
       </li>
       <li class="step" data-u="step" data-act="7.4">
         <span class="num">04</span>
-        <div><h3 class="sub">Approve</h3><p>Nothing goes out until you tap approve. Then it opens a ready Gmail draft or Google Calendar event, or saves the to&#8209;do.</p></div>
+        <div><h3 class="sub">Pay</h3><p>You pinch Pay. Stripe Checkout runs in test mode, and an order page tracks it to ready.</p></div>
       </li>
     </ol>
     <div class="rail"><b></b></div>
 
     <div class="dock big">
       <div class="panel p-find">
-        <span class="label">Example conversation</span>
-        <p class="tline"><i>Nayan</i> <mark>I'll send Maya the deck by 2 PM.</mark></p>
-        <p class="tline"><i>Srijan</i> Can we also book a check&#8209;in?</p>
-        <p class="tline"><i>Nayan</i> <mark>Yes, 20 minutes, after lunch.</mark></p>
-        <div class="found"><span>Promises found</span><b>1. Send Maya the deck by 2&nbsp;PM</b><b>2. Check&#8209;in, 20 mins after lunch</b></div>
+        <span class="label">Scene asks</span>
+        <p class="tline"><i>Scene</i> <mark>Nearest McDonald&rsquo;s is on Sutter Street, 0.1 miles. Order from there?</mark></p>
+        <p class="tline"><i>You</i> Yes. A Big Mac and a small fries.</p>
+        <div class="found"><span>Places found</span><b>1. Sutter St &middot; 0.1 mi</b><b>2. Market St &middot; 0.3 mi</b></div>
       </div>
       <div class="panel p-prove">
-        <span class="label">Quote check</span>
+        <span class="label">Menu check</span>
         <ul>
-          <li><span>&ldquo;I'll send Maya the deck by 2 PM.&rdquo;</span><b class="ok">Match</b></li>
-          <li><span>&ldquo;I'll have the budget done by Friday.&rdquo;</span><b class="no">Needs review</b></li>
+          <li><span>Big Mac</span><b class="ok">On menu</b></li>
+          <li><span>Sushi platter</span><b class="no">Not on menu</b></li>
         </ul>
-        <p class="note">Nobody said the budget line in this conversation, so no draft is written. It is flagged for review instead.</p>
+        <p class="note">Scene refuses anything the menu lookup did not return, and says so out loud.</p>
       </div>
       <div class="panel p-draft">
-        <span class="label">Draft</span>
+        <span class="label">Order</span>
         <div class="mail">
-          <p><i>To</i> Maya</p>
-          <p><i>Subject</i> The deck</p>
-          <p class="body">Hi Maya, here is the deck as promised. It will reach you by <s>2&nbsp;PM</s> <mark>3&nbsp;PM</mark>.</p>
+          <p><i>From</i> McDonald&rsquo;s, Sutter St</p>
+          <p><i>Items</i> 1&times; Big Mac, 1&times; Fries (Small)</p>
+          <p class="body"><i>Total</i> <mark>$13.18</mark></p>
         </div>
-        <p class="note">Deadline changed in the conversation. The latest one is used.</p>
+        <p class="note">Prices come from the web and may differ at the store.</p>
       </div>
       <div class="panel p-act">
         <span class="label">Waiting for you</span>
         <ul>
-          <li><span>Email Maya the deck by 2&nbsp;PM</span><b>Approve</b></li>
-          <li><span>Schedule a 20 min check&#8209;in with Maya on Google Calendar</span><b>Approve</b></li>
-          <li><span>Add &ldquo;send Maya the deck&rdquo; to your to&#8209;do list</span><b>Approve</b></li>
+          <li><span>Pay $13.18 with Stripe</span><b>Pay</b></li>
+          <li><span>Not now</span><b>Cancel</b></li>
         </ul>
-        <p class="note">Approve opens the draft. Nothing is sent for you.</p>
+        <p class="note">Pay is the only step that touches money. Stripe is in test mode and the kitchen is a demo.</p>
       </div>
     </div>
   </section>
 
-  <!-- 05 who -->
-  <section class="slide s4 split" data-in="8.8,9.45" data-out="10.5,11.0">
-    <div class="top">
-      <p class="eyebrow" data-u="words">04 / Who it's for</p>
-      <h2 class="head" data-u="words">Who is it for?</h2>
-    </div>
-    <div class="cards">
-      <article class="card" data-u="card">
-        <span class="num" data-u="words">01</span>
-        <h3 class="sub" data-u="words">Event networkers</h3>
-        <p data-u="words">It's impossible to remember the dozens of people and slide decks you see in a day. Scene catches everything important about each person, what they do, what you promised, and the slide that made you want to follow up, and remembers it for you.</p>
-      </article>
-      <article class="card" data-u="card">
-        <span class="num" data-u="words">02</span>
-        <h3 class="sub" data-u="words">Team leads</h3>
-        <p data-u="words">Tasks get said out loud in a meeting and forgotten by Friday. Scene hears who promised what and by when, then turns it into a to&#8209;do list and calendar reminders, so nothing depends on someone taking notes.</p>
-      </article>
-      <article class="card" data-u="card">
-        <span class="num" data-u="words">03 / Later</span>
-        <h3 class="sub" data-u="words">Service teams</h3>
-        <p data-u="words">A customer says what went wrong at the counter or on a call, and it never reaches the people who can fix it. Scene catches each complaint, spots the ones that repeat, and turns them into a fix list.</p>
-      </article>
+  <!-- 05 the phone app -->
+  <section class="slide s4" data-in="8.8,9.45" data-out="12.2,12.7">
+    <p class="eyebrow" data-u="words">04 / The phone app, built in SwiftUI</p>
+    <h2 class="head" data-u="words">Ears, voice and inbox.</h2>
+    <ol class="steps">
+      <li class="step" data-u="step" data-act="9.5">
+        <span class="num">01</span>
+        <div><h3 class="sub">Listen</h3><p>The glasses mic and camera feed the app, which posts them to Scene. Open the lens and frames pause, but the mic keeps going.</p></div>
+      </li>
+      <li class="step" data-u="step" data-act="10.0">
+        <span class="num">02</span>
+        <div><h3 class="sub">Speak</h3><p>Scene&rsquo;s voice plays through the glasses. The app checks every half second and stops when you talk over it.</p></div>
+      </li>
+      <li class="step" data-u="step" data-act="10.5">
+        <span class="num">03</span>
+        <div><h3 class="sub">Ask first</h3><p>Everything waiting on you sits in one inbox with a one-tap action. Nothing sends or pays until you tap.</p></div>
+      </li>
+      <li class="step" data-u="step" data-act="11.0">
+        <span class="num">04</span>
+        <div><h3 class="sub">Take notes</h3><p>Say &ldquo;Scene, take notes&rdquo; and the Notes tab fills in as you talk. The app polls for new notes every two seconds.</p></div>
+      </li>
+    </ol>
+    <div class="rail"><b></b></div>
+
+    <div class="dock phone">
+      <div class="panel scr-listen">
+        <div class="isl" aria-hidden="true"></div>
+        <div class="scr">
+          <div class="scr-head"><b>Today</b><span>Demo data</span></div>
+          <div class="live"><span class="rec"><i></i>Listening</span><div class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><small>Mic and camera from the glasses</small></div>
+          <div class="soft butter"><b>Lens is open</b><span>Camera paused. The mic keeps listening.</span></div>
+        </div>
+        <div class="tabs" aria-hidden="true"><span class="on">Today</span><span>Needs you</span><span>Notes</span></div>
+      </div>
+      <div class="panel scr-speak">
+        <div class="isl" aria-hidden="true"></div>
+        <div class="scr">
+          <div class="scr-head"><b>Today</b><span>Demo data</span></div>
+          <div class="soft sky"><small>Scene says</small><b>Nearest McDonald&rsquo;s is on Sutter Street, 0.1 miles. Order from there?</b></div>
+          <div class="play"><span class="wave"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span>Playing on glasses</span><em>Stop</em></div>
+          <p class="hint2">Talk over Scene and the app stops it.</p>
+        </div>
+        <div class="tabs" aria-hidden="true"><span class="on">Today</span><span>Needs you</span><span>Notes</span></div>
+      </div>
+      <div class="panel scr-inbox">
+        <div class="isl" aria-hidden="true"></div>
+        <div class="scr">
+          <div class="scr-head"><b>Needs you</b><span>Demo data</span></div>
+          <div class="ask butter"><span>Pay $13.18 for the McDonald&rsquo;s order</span><em>Pay</em></div>
+          <div class="ask mint"><span>Email Maya the deck</span><em>Send</em></div>
+          <div class="ask rose"><span>Slack Maya: running ten minutes late</span><em>Send</em></div>
+        </div>
+        <div class="tabs" aria-hidden="true"><span>Today</span><span class="on">Needs you</span><span>Notes</span></div>
+      </div>
+      <div class="panel scr-notes">
+        <div class="isl" aria-hidden="true"></div>
+        <div class="scr">
+          <div class="scr-head"><b>Notes</b><span>Demo data</span></div>
+          <div class="soft sky"><small>Promise</small><b>Send Maya the deck by 4&nbsp;PM</b></div>
+          <div class="soft mint"><small>Decision</small><b>Order lunch from McDonald&rsquo;s</b></div>
+          <div class="soft butter"><small>Money</small><b>$13.18 for the order</b></div>
+        </div>
+        <div class="tabs" aria-hidden="true"><span>Today</span><span>Needs you</span><span class="on">Notes</span></div>
+      </div>
     </div>
   </section>
 
-  <!-- 06 where it stands -->
-  <section class="slide s5 split" data-in="10.7,11.35" data-out="12.4,12.9">
+  <!-- 06 platforms -->
+  <section class="slide s5 split" data-in="12.5,13.15" data-out="14.2,14.7">
     <div class="top">
-      <p class="eyebrow" data-u="words">05 / Where it stands</p>
-      <h2 class="head" data-u="words">What works, and what doesn't yet.</h2>
+      <p class="eyebrow" data-u="words">05 / Who does what</p>
+      <h2 class="head" data-u="words">Understands. Sees. Speaks. Pays.</h2>
     </div>
-    <div class="cards">
-      <article class="card hot" data-u="card">
-        <span class="num" data-u="words">Working in tests</span>
-        <p data-u="words">The Follow&#8209;Through agent on staged conversations. The backend reading a whole session and answering questions about it.</p>
+    <div class="cards four">
+      <div class="flow" aria-hidden="true"><i></i></div>
+      <article class="card" data-u="card">
+        <span class="num" data-u="words">OpenAI</span>
+        <h3 class="sub" data-u="words">Understands</h3>
+        <p data-u="words">GPT turns what Scene hears into promises, money owed, meeting notes and answers.</p>
       </article>
       <article class="card" data-u="card">
-        <span class="num" data-u="words">Not proven yet</span>
-        <p data-u="words">The glasses streaming into the phone. The bridge code is written, but the hardware test hasn't been run. One real conversation, start to finish.</p>
+        <span class="num" data-u="words">Google</span>
+        <h3 class="sub" data-u="words">Sees and hears</h3>
+        <p data-u="words">Gemini reads every frame, transcribes your speech and runs the agent. Maps, Search, Gmail and Calendar do the legwork.</p>
       </article>
       <article class="card" data-u="card">
-        <span class="num" data-u="words">Not built yet</span>
-        <p data-u="words">Video proof for answers, with frames and timestamps. Knowing who is speaking, since labels are set by hand. Sending email or saving events for you.</p>
+        <span class="num" data-u="words">ElevenLabs</span>
+        <h3 class="sub" data-u="words">Speaks</h3>
+        <p data-u="words">Every question, offer and answer is spoken in its voice.</p>
+      </article>
+      <article class="card" data-u="card">
+        <span class="num" data-u="words">Stripe</span>
+        <h3 class="sub" data-u="words">Pays</h3>
+        <p data-u="words">Checkout for food orders and money you&rsquo;re owed, only after you approve.</p>
       </article>
     </div>
   </section>
 
   <!-- 07 close -->
-  <section class="slide s6" data-in="13.9,14.6" data-out="99,100">
-    <h2 class="title" data-u="words">A second brain that sees what you see, and hears what you hear.</h2>
-    <p class="sub accent" data-u="words">Powered by Meta Ray&#8209;Bans</p>
+  <section class="slide s6" data-in="15.7,16.4" data-out="99,100">
+    <h2 class="title" data-u="words">See it. Say it. Scene does it.</h2>
+    <p class="sub accent" data-u="words">A second brain with hands.</p>
     <div class="links" data-u="block">
-      <a class="btn" href="https://github.com/NayanVangala/argon4hack" target="_blank" rel="noopener">See the code on GitHub</a>
+      <a class="btn" href="https://github.com/NayanVangala/vexohacks" target="_blank" rel="noopener">See the code on GitHub</a>
       <a class="btn ghost" href="index.html#work">Back to my work</a>
     </div>
-    <p class="credits" data-u="block">Follow&#8209;Through agent and approval system: Srijan Saha. Backend and glasses bridge: Nayan Vangala. Phone app and lens at the hackathon: Isabella Doan.</p>
+    <p class="credits" data-u="block">Powered by Meta Ray&#8209;Ban, and built for any camera you wear. Built at VexoHacks 2026 by Srijan Saha and Nayan Vangala. Entered in the Best Overall, Gemini 4, Economic Agent (Stripe) and ElevenLabs tracks.</p>
   </section>
 
   <!-- HUD -->
   <header class="hud">
-    <div class="brand"><svg viewBox="10 10 44 44" aria-hidden="true" focusable="false"><path d="M42.5 16.2L21.5 24.8L16.2 42.5L24.8 21.5L42.5 16.2Z" fill="#175CD3"/><path d="M47.8 21.5L26.8 30.1L21.5 47.8L30.1 26.8L47.8 21.5Z" fill="#175CD3"/></svg><b>SCENE<span>.</span></b></div>
+    <div class="brand"><svg viewBox="0 0 120 120" aria-hidden="true" focusable="false"><path d="M60 6 C66 40 80 54 114 60 C80 66 66 80 60 114 C54 80 40 66 6 60 C40 54 54 40 60 6 Z" fill="#F5CF7F" stroke="#15130F" stroke-width="5"/></svg><b>SCENE<span>.</span></b></div>
     <a class="back" href="index.html#work">Back to work</a>
     <div class="count"><span id="cNow">01</span><i></i><span id="cAll">07</span></div>
   </header>
@@ -249,13 +316,15 @@
 
 <noscript>
   <style>.stage,#fx{display:none}.scroller{display:none}</style>
-  <main style="max-width:640px;margin:0 auto;padding:60px 24px;font-family:system-ui,sans-serif;color:#03050b;background:#f7f9ff">
+  <main style="max-width:640px;margin:0 auto;padding:60px 24px;font-family:system-ui,sans-serif;color:#15130F;background:#E6E3D8">
     <h1>Scene</h1>
-    <p>Glasses that remember what you said, then help you follow through. I built the Follow-Through agent with Gemini 4 Argon. It finds promises in a conversation, checks each quote against the transcript, drafts the follow-up, and waits for approval before anything goes out.</p>
-    <p><a style="color:#175cd3" href="https://github.com/NayanVangala/argon4hack">Code on GitHub</a> | <a style="color:#175cd3" href="index.html#work">Back to my work</a></p>
+    <p>Scene is a second brain with hands: smart glasses that see, hear, run your errands, and always ask first. Built at VexoHacks 2026. The phone app is SwiftUI and polls the backend for what to say, show or ask.</p>
+    <p><a style="color:#B23A33" href="https://github.com/NayanVangala/vexohacks">Code on GitHub</a> | <a style="color:#B23A33" href="index.html#work">Back to my work</a></p>
   </main>
 </noscript>
 
+
 <script src="assets/scene/scene.js"></script>
+<script src="assets/scene/intro.js"></script>
 </body>
 </html>
