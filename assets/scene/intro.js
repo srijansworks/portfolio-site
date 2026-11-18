@@ -15,7 +15,9 @@
   }
   if (!el || window.matchMedia('(prefers-reduced-motion: reduce)').matches) { finish(); return; }
 
-  var lines = Array.prototype.slice.call(el.querySelectorAll('.iw'));
+  var all = Array.prototype.slice.call(el.querySelectorAll('.iw'));
+  var lines = all.slice(0, all.length / 2), ghosts = all.slice(all.length / 2); /* dim stack, and its black twin that only shows inside the star */
+  var clip = document.getElementById('starClipPath');
   var star = el.querySelector('.istar');
   var curtain = el.querySelector('.icurtain');
   var W = 0, H = 0, centers = [];
@@ -27,9 +29,8 @@
 
   /* timeline, in ms */
   var RISE = 0, STAG = 110, RISE_D = 900;
-  var SWEEP_A = 1000, SWEEP_B = 3400;
-  var SETTLE_A = 3300, SETTLE_B = 3900;
-  var HOLD_END = 4500;
+  var SWEEP_A = 900, SWEEP_B = 4300;
+    var HOLD_END = 5000;
   var LIFT_D = 1100;
   var total = HOLD_END + LIFT_D;
 
@@ -38,7 +39,6 @@
     centers = lines.map(function (l) { var r = l.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
   }
 
-  var k = lines.map(function () { return 0; });
   var t0 = 0, lifted = false, skipped = false;
 
   function frame(now) {
@@ -51,25 +51,22 @@
     lines.forEach(function (l, i) {
       var r = eo((t - RISE - i * STAG) / RISE_D);
       l._dy = (1 - r) * 108;
-      l.firstElementChild.style.transform = 'translate3d(0,' + l._dy.toFixed(2) + '%,0)';
+      var tr = 'translate3d(0,' + l._dy.toFixed(2) + '%,0)';
+      l.firstElementChild.style.transform = tr;
+      ghosts[i].firstElementChild.style.transform = tr;
     });
 
-    /* the star: bottom-left to top-right, turning as it grows */
-    var sp = eio((t - SWEEP_A) / (SWEEP_B - SWEEP_A));
-    var sx = lerp(-0.12 * W, 1.12 * W, sp), sy = lerp(1.08 * H, -0.08 * H, sp);
-    var size = Math.max(W, H) * lerp(0.55, 1.15, Math.sin(Math.PI * sp * 0.9));
-    var fade = t < SWEEP_A ? 0 : t > SETTLE_B ? 0 : 1;
-    star.style.opacity = fade;
-    star.style.transform = 'translate3d(' + (sx - size / 2).toFixed(1) + 'px,' + (sy - size / 2).toFixed(1) + 'px,0) rotate(' + (sp * 90).toFixed(1) + 'deg) scale(' + (size / 1000).toFixed(3) + ')';
-
-    /* every word near the star turns black, and stays black */
-    var reach = size * 0.34, settle = sm((t - SETTLE_A) / (SETTLE_B - SETTLE_A));
-    lines.forEach(function (l, i) {
-      var c = centers[i], dx = c.x - sx, dy = c.y - sy;
-      var near = t < SWEEP_A ? 0 : 1 - clamp(Math.sqrt(dx * dx + dy * dy) / reach);
-      k[i] = Math.max(k[i], sm(near * 1.6), settle);
-      l.firstElementChild.lastElementChild.style.opacity = k[i].toFixed(3);
-    });
+    /* the star: bottom-left to top-right, fully off-screen at both ends */
+    var u = clamp((t - SWEEP_A) / (SWEEP_B - SWEEP_A));
+    var sp = lerp(u, eio(u), 0.4); /* mostly steady, so each word is lit as the star crosses it */
+    var sx = lerp(-0.3 * W, 1.3 * W, sp), sy = lerp(1.3 * H, -0.3 * H, sp);
+    var size = Math.max(W, H) * (0.3 + 0.9 * Math.sin(Math.PI * sp));
+    var rot = (sp * 90).toFixed(1);
+    star.style.opacity = t < SWEEP_A || t > SWEEP_B ? 0 : 1;
+    star.style.transform = 'translate3d(' + (sx - size / 2).toFixed(1) + 'px,' + (sy - size / 2).toFixed(1) + 'px,0) rotate(' + rot + 'deg) scale(' + (size / 1000).toFixed(3) + ')';
+    /* the black text is clipped to the same star, so it shows only where the star is behind a word */
+    clip.setAttribute('transform', 'translate(' + sx.toFixed(1) + ' ' + sy.toFixed(1) + ') rotate(' + rot + ') scale(' + (size / 120).toFixed(4) + ') translate(-60 -60)');
+    if (t > SWEEP_B - 300) lines[lines.length - 1].classList.add('done'); /* the last word stays black */
 
     /* the curtain */
     var lt = clamp((t - HOLD_END) / LIFT_D);

@@ -756,10 +756,13 @@ article.card:nth-of-type(4) { background: var(--sky); }
   color: var(--ink);
 }
 .iw { display: block; overflow: hidden; padding: 0.04em 0.06em; margin: -0.04em 0; }
-.iw .in { position: relative; display: block; will-change: transform; }
-.iw .d { display: block; color: rgba(21, 19, 15, 0.56); }
-.iw .b { position: absolute; inset: 0; color: var(--ink); opacity: 0; will-change: opacity; }
+.iw .in { display: block; will-change: transform; }
+.idim { color: rgba(21, 19, 15, 0.5); }
+.idim .iw.big { transition: color 0.6s ease; }
+.idim .iw.big.done { color: var(--ink); }
+.iblack { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; clip-path: url(#starClip); pointer-events: none; }
+.iblack .istack { color: var(--ink); }
 .iw.big { font-size: 1.3em; }
 .istar { position: absolute; left: 0; top: 0; z-index: 1; width: 1000px; height: 1000px; opacity: 0; transform-origin: 50% 50%; will-change: transform, opacity; pointer-events: none; }
 .istar path { fill: var(--butter); }
-.iskip { position: absolute; z-index: 3; right: var(--pad); bottom: 4vh; font-weight: 700; font-size: 13px; color: var(--ink); }
+.iskip { position: absolute; z-index: 4; right: var(--pad); bottom: 4vh; font-weight: 700; font-size: 13px; color: var(--ink); }
