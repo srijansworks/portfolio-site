@@ -757,7 +757,7 @@ article.card:nth-of-type(4) { background: var(--sky); }
 }
 .iw { display: block; overflow: hidden; padding: 0.04em 0.06em; margin: -0.04em 0; }
 .iw .in { display: block; will-change: transform; }
-.idim { color: rgba(21, 19, 15, 0.5); }
+.idim { color: rgba(21, 19, 15, 0.58); }
 .idim .iw.big { transition: color 0.6s ease; }
 .idim .iw.big.done { color: var(--ink); }
 .iblack { position: absolute; inset: 0; z-index: 3; display: flex; align-items: center; justify-content: center; clip-path: url(#starClip); pointer-events: none; }
