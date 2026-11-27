@@ -28,6 +28,10 @@ window.PORTFOLIO = {
         "url": "https://github.com/srijansworks"
       },
       {
+        "label": "Newsletter",
+        "url": "newsletter.html"
+      },
+      {
         "label": "LinkedIn",
         "url": "https://www.linkedin.com/in/srijan-saha-800723432/"
       },
