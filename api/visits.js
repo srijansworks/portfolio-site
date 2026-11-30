@@ -12,8 +12,8 @@ module.exports = async (req,res) => {
  try{
   const projectURL=new URL(SUPABASE_URL);if(projectURL.protocol!=='https:')throw Error('HTTPS required');
   const r=await fetch(new URL('/rest/v1/rpc/'+fn,projectURL),{method:'POST',headers:{apikey:serverKey,...(serverKey.startsWith('sb_secret_')?{}:{Authorization:'Bearer '+serverKey}),'Content-Type':'application/json'},body:'{}',signal:AbortSignal.timeout(5000)});
-  if(!r.ok)throw Error('Backend unavailable');const count=await r.json();
+  if(!r.ok)throw Error('Backend HTTP '+r.status);const count=await r.json();
   if(!Number.isSafeInteger(count)||count<327)throw Error('Invalid count');
   return res.status(200).json({visits:count,labelApproved:true,baseline:327,unit:'visits',definition:'fresh homepage loads, including reloads'});
- }catch{return res.status(503).json({error:'Visit count unavailable'});}
+ }catch(error){console.error('visit counter:',error.message,error.cause?.code||'');return res.status(503).json({error:'Visit count unavailable'});}
 };
