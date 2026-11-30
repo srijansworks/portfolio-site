@@ -561,6 +561,61 @@ window.PORTFOLIO = {
           "label": "Next up",
           "value": "Adding a projectile launching system and starting on my own UAV"
         }
+      ],
+      "cad": [
+        {
+          "type": "image",
+          "src": "assets/media/pan-tilt/cad-current.jpg",
+          "caption": "Current model in OpenSCAD: two MG996R servos, an Arducam B0332 camera board, and VEX #8-32 screws. Designed, not printed yet."
+        },
+        {
+          "type": "video",
+          "src": "assets/media/pan-tilt/cad-orbit.mp4",
+          "poster": "assets/media/pan-tilt/cad-orbit-poster.jpg",
+          "caption": "Orbit of the same model, rendered from PanTilt.scad."
+        }
+      ],
+      "timeline": [
+        {
+          "date": "2026-10-21",
+          "label": "Oct 21, 2026",
+          "type": "video",
+          "src": "assets/media/pan-tilt/2026-10-21-tello-cv-footage.mp4",
+          "poster": "assets/media/pan-tilt/2026-10-21-tello-cv-footage.jpg",
+          "text": "Filmed my Tello on the desk while building the CV model to track it."
+        },
+        {
+          "date": "2026-10-28",
+          "label": "Oct 28, 2026",
+          "type": "video",
+          "src": "assets/media/previews/pan-tilt-rig-preview.mp4",
+          "poster": "assets/media/previews/pan-tilt-rig-poster.jpg",
+          "text": "Got a rough servo setup moving on the bench."
+        },
+        {
+          "date": "2026-11-06",
+          "label": "Nov 6, 2026",
+          "type": "image",
+          "src": "assets/media/pan-tilt/2026-11-06-servo-horns-ruler.jpg",
+          "alt": "Servo horns next to a steel ruler",
+          "text": "Measured the servo horns against a ruler to get numbers for the CAD."
+        },
+        {
+          "date": "2026-11-12",
+          "label": "Nov 12, 2026",
+          "type": "image",
+          "src": "assets/media/pan-tilt/2026-11-12-first-openscad-model.jpg",
+          "alt": "First pan/tilt model in OpenSCAD",
+          "text": "Started the parts in Onshape, then switched to OpenSCAD. First full model of the mount."
+        },
+        {
+          "date": "2026-11-27",
+          "label": "Nov 27, 2026",
+          "type": "image",
+          "src": "assets/media/pan-tilt/2026-11-27-test-pieces.jpg",
+          "alt": "Three fit-test pieces rendered in OpenSCAD",
+          "text": "Exported three small fit-test pieces (servo slot, horn disc, nut pocket) and sent them to a friend to print."
+        }
       ]
     },
     {
