@@ -775,6 +775,71 @@ window.PORTFOLIO = {
       ]
     },
     {
+      "id": "cloud-chamber-tracks",
+      "title": "Cloud chamber track classifier",
+      "kicker": "Finding particle tracks in cloud chamber video and guessing which particle made each one.",
+      "status": "simulation",
+      "statusLine": "Working pipeline, tested on a synthetic video I generated. Not run on real chamber footage yet.",
+      "year": "2026",
+      "tags": [
+        "Computer vision",
+        "Particle physics",
+        "Python",
+        "OpenCV"
+      ],
+      "summary": "A Python pipeline that reads cloud chamber video frame by frame, removes the parts of the picture that never change, finds each vapor trail, and measures its length, thickness, straightness and angle. Simple shape rules then label it a muon (long and straight), an alpha particle (short and thick), an electron (thin and wiggly) or unknown. It writes an annotated video, a CSV of every detection and plots, and the code and docs are written to be readable by someone still learning particle physics.",
+      "built": [
+        "Preprocessing: running-median background removal (MOG2 as an option), blur, Otsu threshold with a noise floor, and morphological cleanup.",
+        "Track measurement: connected components, skeletonization to a 1-pixel centerline, true arc length, distance-transform thickness, straightness and angle.",
+        "A rule-based classifier with every threshold in one commented config file, plus 17 pytest tests, including tracks just over and just under each threshold.",
+        "A synthetic video generator with an answer key. On it, 98.1% of matched detections were labeled correctly (619 of 631)."
+      ],
+      "caveatTitle": "What the 98% does not prove",
+      "caveats": [
+        "The test video is synthetic. I drew the tracks to fit my own rules, so the score mostly shows the code works, not that the rules work on a real chamber.",
+        "Not validated on real cloud chamber footage yet. Thresholds are in pixels and will need re-tuning for a real camera.",
+        "Overlapping tracks merge into one blob, and the same particle is logged once for every frame it stays visible."
+      ],
+      "hardest": {
+        "title": "Measuring a track's length honestly",
+        "body": "Counting skeleton pixels made a 45 degree track look about 30% shorter than it really is, which pushed straightness above 1.0. I switched to arc length, where a diagonal step counts as the square root of 2, but only when no corner pixel already joins the two, so staircase shapes are not counted twice. A test now checks that a diagonal line measures 200 times the square root of 2."
+      },
+      "next": [
+        "Run it on real cloud chamber footage and hand-label tracks to measure accuracy for real.",
+        "Follow each track across frames so one particle is counted once.",
+        "Split tracks that cross instead of labeling the merged blob."
+      ],
+      "evidence": [
+        {
+          "type": "video",
+          "src": "assets/media/cloud-chamber/annotated-preview.mp4",
+          "poster": "assets/media/cloud-chamber/annotated-poster.jpg",
+          "caption": "Annotated output on the synthetic sample video. Each centerline is drawn in its class color."
+        },
+        {
+          "type": "image",
+          "src": "assets/media/cloud-chamber/preprocessing-steps.jpg",
+          "caption": "The six preprocessing steps for one frame: gray, learned background, foreground, blur, threshold, cleaned mask."
+        },
+        {
+          "type": "image",
+          "src": "assets/media/cloud-chamber/angle-histogram.png",
+          "caption": "Track angles by class on the synthetic sample."
+        },
+        {
+          "type": "image",
+          "src": "assets/media/cloud-chamber/class-counts.png",
+          "caption": "Detections of each class per second. A track visible for 20 frames counts 20 times."
+        }
+      ],
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/srijansworks/cloud-chamber-tracks"
+        }
+      ]
+    },
+    {
       "id": "dodgeball-drone",
       "title": "Dodgeball Drone",
       "kicker": "A Tello that follows me, sidesteps a thrown ball, then goes back to following me.",
