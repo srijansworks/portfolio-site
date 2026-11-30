@@ -779,7 +779,7 @@ window.PORTFOLIO = {
       "title": "Cloud chamber track classifier",
       "kicker": "Finding particle tracks in cloud chamber video and guessing which particle made each one.",
       "status": "simulation",
-      "statusLine": "Working pipeline, tested on a synthetic video I generated. Not run on real chamber footage yet.",
+      "statusLine": "Working pipeline with research tooling, tested on synthetic video with a held-out test set. Not run on real chamber footage yet.",
       "year": "2026",
       "tags": [
         "Computer vision",
@@ -787,27 +787,28 @@ window.PORTFOLIO = {
         "Python",
         "OpenCV"
       ],
-      "summary": "A Python pipeline that reads cloud chamber video frame by frame, removes the parts of the picture that never change, finds each vapor trail, and measures its length, thickness, straightness and angle. Simple shape rules then label it a muon (long and straight), an alpha particle (short and thick), an electron (thin and wiggly) or unknown. It writes an annotated video, a CSV of every detection and plots, and the code and docs are written to be readable by someone still learning particle physics.",
+      "summary": "A Python pipeline that reads cloud chamber video frame by frame, removes the parts of the picture that never change, finds each vapor trail, and measures its length, thickness, straightness and angle. Simple shape rules label it a muon (long and straight), an alpha particle (short and thick), an electron (thin and wiggly) or unknown, and a tracker follows each trail across frames so every particle is counted once. On top of that sit the tools to test it like research: hand-label import, accuracy with 95% ranges on held-out video, a machine learning baseline, and physics checks against known values.",
       "built": [
-        "Preprocessing: running-median background removal (MOG2 as an option), blur, Otsu threshold with a noise floor, and morphological cleanup.",
-        "Track measurement: connected components, skeletonization to a 1-pixel centerline, true arc length, distance-transform thickness, straightness and angle.",
-        "A rule-based classifier with every threshold in one commented config file, plus 17 pytest tests, including tracks just over and just under each threshold.",
-        "A synthetic video generator with an answer key. On it, 98.1% of matched detections were labeled correctly (619 of 631)."
+        "Detection: background removal, blur, Otsu threshold with a noise floor, cleanup, skeletonization, and true arc length, thickness, straightness and angle per track.",
+        "A tracker that follows each trail across frames, including trails that break into pieces as they fade, and labels each particle by majority vote.",
+        "Held-out testing: thresholds set on one 60 s synthetic video, scored once on another. Rules got 95.3% of particles right (95% range 92.0 to 97.3%). A random forest on the same numbers got 99.4% of detections vs 94.4% for the rules.",
+        "Physics checks: alpha lengths vs Geiger's rule for the radon chain, a chi-square test that muons arrive evenly from every direction, and particle rates with Poisson error bars, including a test for whether two rooms differ in radon.",
+        "Label Studio import, a self-consistency check (Cohen's kappa), 35 pytest tests, and a step by step research protocol for a real chamber."
       ],
-      "caveatTitle": "What the 98% does not prove",
+      "caveatTitle": "What the results do not prove",
       "caveats": [
-        "The test video is synthetic. I drew the tracks to fit my own rules, so the score mostly shows the code works, not that the rules work on a real chamber.",
-        "Not validated on real cloud chamber footage yet. Thresholds are in pixels and will need re-tuning for a real camera.",
-        "Overlapping tracks merge into one blob, and the same particle is logged once for every frame it stays visible."
+        "Every number above is on synthetic video I generated, with tracks drawn to fit my own rules. It shows the code and the statistics work, not that the rules work on a real chamber.",
+        "The physics checks recover values I planted (a made-up 10 px per cm scale and textbook alpha ranges). They are not measurements of real particles yet.",
+        "On synthetic alphas, lengths came out about 0.5 cm too long, because the skeleton of a fat blob reaches into its rounded ends. Real tracks need their own check against a ruler."
       ],
       "hardest": {
-        "title": "Measuring a track's length honestly",
-        "body": "Counting skeleton pixels made a 45 degree track look about 30% shorter than it really is, which pushed straightness above 1.0. I switched to arc length, where a diagonal step counts as the square root of 2, but only when no corner pixel already joins the two, so staircase shapes are not counted twice. A test now checks that a diagonal line measures 200 times the square root of 2."
+        "title": "A bias test that flagged my own generator",
+        "body": "The muon direction test said the synthetic muons were not spread evenly (p = 0.024), even though I generated their angles evenly. I checked the true angles of the muons that actually made it into the video and they were uneven too: the generator rejects diagonal muons more often because their bounding boxes overlap other tracks. The detected counts per angle bin matched the true counts almost exactly, so the detector was right and the test caught a real selection bias. That is the same kind of bias side lighting could cause in a real chamber."
       },
       "next": [
-        "Run it on real cloud chamber footage and hand-label tracks to measure accuracy for real.",
-        "Follow each track across frames so one particle is counted once.",
-        "Split tracks that cross instead of labeling the merged blob."
+        "Build the CERN S'Cool LAB chamber, film calibrated sessions, and hand-label about 500 tracks with a tune/test split.",
+        "Run the four experiments on real footage: alpha range, muon direction, muon rate vs the sea-level flux, and radon in a closed vs aired room.",
+        "Compare against published work (Muller et al. 2023, Rev. Sci. Instrum.), which segments cloud chamber tracks with a neural network."
       ],
       "evidence": [
         {
@@ -818,6 +819,11 @@ window.PORTFOLIO = {
         },
         {
           "type": "image",
+          "src": "assets/media/cloud-chamber/alpha-ranges.png",
+          "caption": "Alpha track lengths on the held-out synthetic video vs Geiger's rule for the radon chain. Both planted peaks are recovered, about 0.5 cm long."
+        },
+        {
+          "type": "image",
           "src": "assets/media/cloud-chamber/preprocessing-steps.jpg",
           "caption": "The six preprocessing steps for one frame: gray, learned background, foreground, blur, threshold, cleaned mask."
         },
@@ -825,17 +831,16 @@ window.PORTFOLIO = {
           "type": "image",
           "src": "assets/media/cloud-chamber/angle-histogram.png",
           "caption": "Track angles by class on the synthetic sample."
-        },
-        {
-          "type": "image",
-          "src": "assets/media/cloud-chamber/class-counts.png",
-          "caption": "Detections of each class per second. A track visible for 20 frames counts 20 times."
         }
       ],
       "links": [
         {
           "label": "Code on GitHub",
           "url": "https://github.com/srijansworks/cloud-chamber-tracks"
+        },
+        {
+          "label": "Research protocol",
+          "url": "https://github.com/srijansworks/cloud-chamber-tracks/blob/main/docs/research_protocol.md"
         }
       ]
     },
