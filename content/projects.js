@@ -778,8 +778,8 @@ window.PORTFOLIO = {
       "id": "cloud-chamber-tracks",
       "title": "Cloud chamber track classifier",
       "kicker": "Finding particle tracks in cloud chamber video and guessing which particle made each one.",
-      "status": "simulation",
-      "statusLine": "Working pipeline with research tooling, tested on synthetic video with a held-out test set. Not run on real chamber footage yet.",
+      "status": "built",
+      "statusLine": "Working pipeline, tested on synthetic video and on hand-labeled real footage from one YouTube video. On held-out real frames it gets 55% of particles right: alphas mostly right, muons mostly wrong.",
       "year": "2026",
       "tags": [
         "Computer vision",
@@ -793,11 +793,14 @@ window.PORTFOLIO = {
         "A tracker that follows each trail across frames, including trails that break into pieces as they fade, and labels each particle by majority vote.",
         "Held-out testing: thresholds set on one 60 s synthetic video, scored once on another. Rules got 95.3% of particles right (95% range 92.0 to 97.3%). A random forest on the same numbers got 99.4% of detections vs 94.4% for the rules.",
         "Physics checks: alpha lengths vs Geiger's rule for the radon chain, a chi-square test that muons arrive evenly from every direction, and particle rates with Poisson error bars, including a test for whether two rooms differ in radon.",
-        "Label Studio import, a self-consistency check (Cohen's kappa), 35 pytest tests, and a step by step research protocol for a real chamber."
+        "A real footage test: I hand-labeled 22 frames of a Creative Commons cloud chamber video (318 tracks), tuned the rules on 11 frames from one excerpt and scored the other 11, from a later excerpt, once. Per particle: 55.1% right (95% range 48.1 to 61.9%). A random forest tied with the rules.",
+        "Label Studio import, a labeler agreement check (Cohen's kappa), 37 pytest tests, and a step by step research protocol for a real chamber."
       ],
       "caveatTitle": "What the results do not prove",
       "caveats": [
-        "Every number above is on synthetic video I generated, with tracks drawn to fit my own rules. It shows the code and the statistics work, not that the rules work on a real chamber.",
+        "The 95%+ scores are on synthetic video I generated, with tracks drawn to fit my own rules. They show the code and the statistics work, not that the rules work on a real chamber.",
+        "The real footage test is one video, 22 frames and one labeler. A blind second labeler agreed with me only moderately (kappa 0.55), mostly on long thick tracks and faint trails, so the answer key itself is uncertain.",
+        "Muons fail on real footage: only 6 of 41 held-out muons were labeled correctly. The held-out muons were much thicker than the ones I tuned on, so a thickness cutoff from one part of a video did not hold for another part.",
         "The physics checks recover values I planted (a made-up 10 px per cm scale and textbook alpha ranges). They are not measurements of real particles yet.",
         "On synthetic alphas, lengths came out about 0.5 cm too long, because the skeleton of a fat blob reaches into its rounded ends. Real tracks need their own check against a ruler."
       ],
@@ -806,6 +809,7 @@ window.PORTFOLIO = {
         "body": "The muon direction test said the synthetic muons were not spread evenly (p = 0.024), even though I generated their angles evenly. I checked the true angles of the muons that actually made it into the video and they were uneven too: the generator rejects diagonal muons more often because their bounding boxes overlap other tracks. The detected counts per angle bin matched the true counts almost exactly, so the detector was right and the test caught a real selection bias. That is the same kind of bias side lighting could cause in a real chamber."
       },
       "next": [
+        "Fix muons on real footage: add brightness or lifetime as a feature, since thickness alone cannot tell a thick muon from an alpha, and filter out the falling-droplet noise.",
         "Build the CERN S'Cool LAB chamber, film calibrated sessions, and hand-label about 500 tracks with a tune/test split.",
         "Run the four experiments on real footage: alpha range, muon direction, muon rate vs the sea-level flux, and radon in a closed vs aired room.",
         "Compare against published work (Muller et al. 2023, Rev. Sci. Instrum.), which segments cloud chamber tracks with a neural network."
