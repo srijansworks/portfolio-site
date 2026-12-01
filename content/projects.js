@@ -823,6 +823,21 @@ window.PORTFOLIO = {
         },
         {
           "type": "image",
+          "src": "assets/media/cloud-chamber/real-raw-frame.jpg",
+          "caption": "Real footage: one held-out frame, untouched. Thick bright trails are alphas, thin straight lines are muons, and the speckle is falling droplets. Frame from \"Cloud Chamber - Subatomic particles disintegrating in a cloud chamber\" by Runciter, YouTube, CC BY 3.0."
+        },
+        {
+          "type": "image",
+          "src": "assets/media/cloud-chamber/real-hand-labels.jpg",
+          "caption": "The same frame with my hand labels, the answer key the program is scored against. I labeled 22 frames like this (318 tracks). Frame from \"Cloud Chamber - Subatomic particles disintegrating in a cloud chamber\" by Runciter, YouTube, CC BY 3.0."
+        },
+        {
+          "type": "image",
+          "src": "assets/media/cloud-chamber/real-program-output.jpg",
+          "caption": "What the program found on the same frame. Most alphas are right. The clean muon in the middle is called an electron: on a wide trail the centerline grows side branches, so the track measures as curvy. That is a big part of why muons fail on real footage. Frame from \"Cloud Chamber - Subatomic particles disintegrating in a cloud chamber\" by Runciter, YouTube, CC BY 3.0."
+        },
+        {
+          "type": "image",
           "src": "assets/media/cloud-chamber/alpha-ranges.png",
           "caption": "Alpha track lengths on the held-out synthetic video vs Geiger's rule for the radon chain. Both planted peaks are recovered, about 0.5 cm long."
         },
