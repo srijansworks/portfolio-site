@@ -775,6 +775,340 @@ window.PORTFOLIO = {
       ]
     },
     {
+      "id": "parkinsons-eye-wrist",
+      "title": "Eye and wrist tracking for Parkinson's research",
+      "kicker": "Software and models for glasses and a wrist band that measure eye movements and tremor. A research prototype, not a diagnosis.",
+      "status": "wip",
+      "statusLine": "The software runs and is tested on public data, simulated data and my own webcam. It has not run on the glasses or wrist hardware yet, and there is no finished CAD.",
+      "year": "2026",
+      "tags": [
+        "Computer vision",
+        "Neural network",
+        "Python",
+        "Health research"
+      ],
+      "summary": "Our Conrad Challenge team is building a multi-sensor Parkinson's research prototype: a near-eye infrared camera on glasses and a motion sensor on the wrist. Parkinson's can change how the eyes jump, follow and react to light, and how the hands shake and move. This page covers the software, models and early CAD work in our code repository: eye tracking, a neural pupil detector, a wrist model trained on real patient data, gait measurements, a backend, firmware and the tests behind them.",
+      "caveatTitle": "What this does not show",
+      "caveats": [
+        "It is not a medical device. Nothing here is clinically validated, and it does not diagnose, screen for or predict Parkinson's.",
+        "The wrist scores come from a public dataset recorded with Apple Watches at one clinic, with no outside test set. They are not the accuracy of our band.",
+        "The wrist model is much weaker at the hard question, Parkinson's vs other movement disorders (AUC 0.72 at best).",
+        "The benefit of combining glasses and wrist is only a simulation. Nobody has been recorded with both.",
+        "The pupil network scores 93.9% on the people used to pick it, but 65.5% (with the ellipse fit) on 4 people it never saw.",
+        "The firmware compiles but has never run on a device. The card video shows a rendered eye, not a real one."
+      ],
+      "explainer": [
+        {
+          "title": "The neural network",
+          "paras": [
+            "A tiny U-Net (0.39 million parameters) looks at a 160 by 120 infrared eye image and outputs a heatmap of where the pupil centre is. A classic ellipse fit then refines that point. I trained it on Labelled Pupils in the Wild (LPW): 16 people for training, 2 to choose the model, 4 held out. Training takes about 15 minutes on an 8 GB Mac.",
+            "Held-out test: 4 unseen people, 2,400 frames at 640 by 480. A miss counts as a failure."
+          ],
+          "table": {
+            "head": [
+              "Detector",
+              "Within 5 px",
+              "Within 10 px",
+              "Median error"
+            ],
+            "rows": [
+              [
+                "Hand-built (classic)",
+                "45.7%",
+                "48.8%",
+                "93 px"
+              ],
+              [
+                "Neural network alone",
+                "59.8%",
+                "79.0%",
+                "4.0 px"
+              ],
+              [
+                "Network + ellipse fit",
+                "65.5%",
+                "79.5%",
+                "2.9 px"
+              ]
+            ]
+          },
+          "list": [
+            "Results swing a lot by video: from 6% on the worst to 96% on the best.",
+            "A fast mode runs the network only every 30 frames or when tracking is lost: median 2.3 ms per frame on the synthetic glasses camera.",
+            "On real held-out video the fast mode got 68.1% within 5 px (a different frame sample from the table), but 26% of frames missed the 8.3 ms budget for 120 fps."
+          ]
+        },
+        {
+          "title": "The detector on real infrared video",
+          "paras": [
+            "Before the network, I tested the hand-built detector on all of LPW (22 people, every 10th frame, 13,086 frames)."
+          ],
+          "table": {
+            "head": [
+              "Version",
+              "Within 5 px",
+              "Within 10 px"
+            ],
+            "rows": [
+              [
+                "First: one darkness threshold",
+                "48.8%",
+                "51.5%"
+              ],
+              [
+                "Second: several thresholds + contrast check",
+                "54.7%",
+                "60.4%"
+              ]
+            ]
+          }
+        },
+        {
+          "title": "Eye movement tests",
+          "paras": [
+            "A dot on the screen runs a protocol: calibration, fixation, quick jumps (saccades), smooth following, look-away jumps (antisaccades) and screen flashes for the pupil light reflex. Drift checks recalibrate between tasks.",
+            "Four webcam recordings of me, at about 30 fps. The code was fixed between sessions, so these are development runs, not a repeatability study."
+          ],
+          "table": {
+            "head": [
+              "Recording",
+              "Saccade latency (median)",
+              "Saccade gain"
+            ],
+            "rows": [
+              [
+                "1",
+                "229 ms",
+                "0.84"
+              ],
+              [
+                "2",
+                "234 ms",
+                "0.79"
+              ],
+              [
+                "3",
+                "245 ms",
+                "0.72"
+              ],
+              [
+                "4",
+                "231 ms",
+                "0.92"
+              ]
+            ]
+          },
+          "list": [
+            "My head tilted back 7 to 14 degrees during a test, which pulled saccade gain down. In a synthetic test with the same drift, gain read 0.83 without drift checks and 0.95 with them (true value 0.95)."
+          ]
+        },
+        {
+          "title": "What each camera speed can measure",
+          "paras": [
+            "Synthetic participants with known true values (measured / true, mean of 5)."
+          ],
+          "table": {
+            "head": [
+              "Measurement",
+              "Webcam 30 fps",
+              "Infrared 120 fps"
+            ],
+            "rows": [
+              [
+                "Saccade latency, ms",
+                "195 / 194",
+                "193 / 194"
+              ],
+              [
+                "Peak saccade velocity, deg/s",
+                "145 / 425",
+                "308 / 425"
+              ],
+              [
+                "Saccade gain",
+                "0.98 / 0.95",
+                "0.95 / 0.95"
+              ],
+              [
+                "Pursuit velocity gain",
+                "0.90 / 0.85",
+                "0.84 / 0.85"
+              ],
+              [
+                "Blink duration, ms",
+                "152 / 150",
+                "150 / 150"
+              ]
+            ]
+          },
+          "list": [
+            "We bought a cheaper camera than the design assumed (OV2640), so I simulated it. The pupil has to be at least about 23 px wide and the frame rate at least 30 fps. Peak velocity is not credible on it (50 to 78% low)."
+          ]
+        },
+        {
+          "title": "Wrist model on real patient data",
+          "paras": [
+            "Trained on PADS, a public smartwatch dataset. Parkinson's vs healthy uses 355 people (276 with Parkinson's, 79 healthy). Every person is scored by a model that never saw them (repeated 5-fold cross-validation). AUC is how often the model ranks a patient above a non-patient: 0.5 is a coin flip, 1.0 is perfect."
+          ],
+          "table": {
+            "head": [
+              "Question",
+              "Age + sex only",
+              "Two wrists",
+              "One wrist"
+            ],
+            "rows": [
+              [
+                "Parkinson's vs healthy",
+                "0.65 [0.58 to 0.73]",
+                "0.88 [0.84 to 0.92]",
+                "0.85 [0.81 to 0.89]"
+              ],
+              [
+                "Parkinson's vs other movement disorders",
+                "0.61 [0.55 to 0.68]",
+                "0.72 [0.66 to 0.77]",
+                "0.70 [0.63 to 0.76]"
+              ]
+            ]
+          },
+          "list": [
+            "Brackets are 95% confidence intervals. Each cell is the better of logistic regression and gradient boosting.",
+            "With two wrists, at 90% specificity it catches 72% of people with Parkinson's.",
+            "The strongest clues were left/right differences in tremor and movement."
+          ]
+        },
+        {
+          "title": "Will it survive our cheaper band?",
+          "paras": [
+            "I made real PADS recordings look like data from our band (M5StickS3): gravity, sensor noise, 5% Wi-Fi packet loss and a loose strap. The noise levels are assumptions."
+          ],
+          "table": {
+            "head": [
+              "Condition",
+              "Two-wrist AUC",
+              "Scores that cross 0.5"
+            ],
+            "rows": [
+              [
+                "Clean (Apple Watch)",
+                "0.882",
+                "baseline"
+              ],
+              [
+                "All problems added",
+                "0.875",
+                "8.5%"
+              ],
+              [
+                "All problems, gravity removed",
+                "0.871",
+                "9.0%"
+              ]
+            ]
+          },
+          "list": [
+            "With one wrist and everything added, AUC fell to 0.81. Ranking mostly survives, but one person's score is less trustworthy, so it is not used as a cut-off."
+          ]
+        },
+        {
+          "title": "Combining eyes and wrist (simulation only)",
+          "paras": [
+            "Real wrist scores were paired with simulated eyes drawn from published Parkinson's studies. The unknown is how much the two sensors repeat each other (rho)."
+          ],
+          "table": {
+            "head": [
+              "Eye measurements used",
+              "Wrist alone",
+              "Both, rho 0",
+              "Both, rho 0.5"
+            ],
+            "rows": [
+              [
+                "Antisaccade error rate only",
+                "0.886",
+                "0.904",
+                "0.885"
+              ],
+              [
+                "Plus latency and light reflex",
+                "0.885",
+                "0.938",
+                "0.914"
+              ]
+            ]
+          },
+          "list": [
+            "This is a plan for a study, not evidence. It ignores hardware noise, medication and age matching."
+          ]
+        },
+        {
+          "title": "Team, data and code",
+          "paras": [],
+          "list": [
+            "Team: Conrad Challenge team project. I committed the code described here; a teammate added setup instructions and a requirements file.",
+            "Data: LPW (CC BY-NC 3.0) and PADS (CC BY-NC-SA 4.0), non-commercial research use.",
+            "Latest code: Wrist, gait and firmware work is on the sheet1-hardware branch."
+          ]
+        }
+      ],
+      "built": [
+        "Webcam eye tracking with MediaPipe, a stimulus protocol, calibration, event detection and measurements with quality flags.",
+        "Near-infrared pupil tracking: a synthetic eye camera with exact ground truth, a hand-built detector and the neural network.",
+        "The wrist pipeline: tremor features, an honest evaluation against age and sex baselines, saved models with an out-of-range guard, and a guided 11-task recording.",
+        "Gait measurements from a phone accelerometer. There is no gait model.",
+        "A comparison of one wearer against published values, and the fusion simulation.",
+        "A Supabase database with row-level security and consent-gated raw video, a Next.js API and a simple dashboard.",
+        "Firmware for the eye camera (XIAO ESP32S3) and the wrist band (M5StickS3), fake devices to practise with, and one command that turns a visit into one report.",
+        "An early OpenSCAD draft of the glasses. Never printed, and drawn for a different camera than the one we bought.",
+        "103 automated tests, all passing on December 2, 2026: 48 eye tracking, 31 models, 24 web and database."
+      ],
+      "evidence": [
+        {
+          "type": "video",
+          "src": "assets/media/parkinsons/pupil-tracking.mp4",
+          "poster": "assets/media/parkinsons/pupil-tracking-poster.jpg",
+          "caption": "Rendered infrared eye with jumps and a blink. The circle, crosshair and heatmap are real output from the detector. Median error on open-eye frames: 0.04 px at 320 by 240, which is far easier than a real eye. Network trained on LPW (Tonsen et al., 2016)."
+        }
+      ],
+      "hardest": {
+        "title": "Real eyes broke the first detector",
+        "body": "Synthetic tests looked nearly perfect, then real video did not. A size \"memory\" locked the detector away from the true pupil for whole videos (fixing it took one from 0% to 72%). Eyelashes darker than the pupil hid it from a single threshold (several videos went from 0 to 2% up to 33 to 51%). Some clean videos got worse in the fix, which is still open."
+      },
+      "next": [
+        "Run the firmware on the real parts, with a mentor reviewing the infrared LEDs for eye safety before anyone wears them.",
+        "Label frames from our own camera and fine-tune the network on them.",
+        "Record healthy volunteers with both sensors, with consent and adult supervision.",
+        "Design glasses mounts for the camera we bought."
+      ],
+      "links": [
+        {
+          "label": "Code on GitHub",
+          "url": "https://github.com/srijansworks/pd-eye-tracking"
+        },
+        {
+          "label": "Latest branch",
+          "url": "https://github.com/srijansworks/pd-eye-tracking/tree/sheet1-hardware"
+        },
+        {
+          "label": "Wrist model card",
+          "url": "https://github.com/srijansworks/pd-eye-tracking/blob/sheet1-hardware/ml/models/MODEL_CARD.md"
+        },
+        {
+          "label": "Neural network model card",
+          "url": "https://github.com/srijansworks/pd-eye-tracking/blob/sheet1-hardware/eye-tracking/models/MODEL_CARD.md"
+        },
+        {
+          "label": "PADS dataset",
+          "url": "https://doi.org/10.13026/m0w9-zx22"
+        },
+        {
+          "label": "LPW dataset paper",
+          "url": "https://doi.org/10.1145/2857491.2857520"
+        }
+      ]
+    },
+    {
       "id": "cloud-chamber-tracks",
       "title": "Cloud chamber track classifier",
       "kicker": "Finding particle tracks in cloud chamber video and guessing which particle made each one.",
@@ -799,7 +1133,7 @@ window.PORTFOLIO = {
       "caveatTitle": "What the results do not prove",
       "caveats": [
         "The 95%+ scores are on synthetic video I generated, with tracks drawn to fit my own rules. They show the code and the statistics work, not that the rules work on a real chamber.",
-        "The real footage test is one video, 22 frames and one labeler. A blind second labeler agreed with me only moderately (kappa 0.55), mostly on long thick tracks and faint trails, so the answer key itself is uncertain.",
+        "The real footage test is one video, 22 frames and one labeler. A blind second labeler (an AI assistant, Claude) agreed with me only moderately (kappa 0.55), mostly on long thick tracks and faint trails, so the answer key itself is uncertain.",
         "Muons fail on real footage: only 6 of 41 held-out muons were labeled correctly. The held-out muons were much thicker than the ones I tuned on, so a thickness cutoff from one part of a video did not hold for another part.",
         "The physics checks recover values I planted (a made-up 10 px per cm scale and textbook alpha ranges). They are not measurements of real particles yet.",
         "On synthetic alphas, lengths came out about 0.5 cm too long, because the skeleton of a fat blob reaches into its rounded ends. Real tracks need their own check against a ruler."
@@ -860,6 +1194,14 @@ window.PORTFOLIO = {
         {
           "label": "Research protocol",
           "url": "https://github.com/srijansworks/cloud-chamber-tracks/blob/main/docs/research_protocol.md"
+        },
+        {
+          "label": "Source video by Runciter (my drawings added to the frames)",
+          "url": "https://www.youtube.com/watch?v=6Ao24DAw8JQ"
+        },
+        {
+          "label": "Video licence: CC BY 3.0",
+          "url": "https://creativecommons.org/licenses/by/3.0/"
         }
       ]
     },
