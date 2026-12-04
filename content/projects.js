@@ -169,9 +169,9 @@ window.PORTFOLIO = {
     {
       "id": "tello-person-following",
       "title": "Person-following on a DJI Tello",
-      "kicker": "Person-following that works, and a delay I haven't explained yet.",
+      "kicker": "Person-following that works, now being extended to follow another drone.",
       "status": "demonstrated",
-      "statusLine": "Demonstrated live. The delay is still unexplained.",
+      "statusLine": "Person-following demonstrated live; the delay is still unexplained. The drone-following extension has not flown.",
       "year": "2026",
       "tags": [
         "Computer vision",
@@ -224,6 +224,20 @@ window.PORTFOLIO = {
         {
           "label": "Main build demo (YouTube)",
           "url": "https://www.youtube.com/watch?v=NNvaL7TUbic"
+        }
+      ],
+      "explainer": [
+        {
+          "title": "Extension: following another drone",
+          "paras": [
+            "I'm extending dronefollow so my Tello follows a second drone, an ASC-2400 toy drone that I fly by hand. The plan is to reuse the control and safety layers and swap the person detector for a drone detector."
+          ],
+          "list": [
+            "Detector: YOLO11n with one class, drone, trained on a subset of the Seraphim Drone Detection Dataset (CC BY 4.0). Base training is not finished.",
+            "Next: record the ASC-2400 with the Tello camera, fine-tune, and test on recordings the detector never saw.",
+            "Ground tests come before any flight. The Tello is to hold a fixed distance, never fly a closing course, and have a manual stop.",
+            "Not flown yet."
+          ]
         }
       ]
     },
