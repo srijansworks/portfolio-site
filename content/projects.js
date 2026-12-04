@@ -233,7 +233,7 @@ window.PORTFOLIO = {
             "I'm extending dronefollow so my Tello follows a second drone, an ASC-2400 toy drone that I fly by hand. The plan is to reuse the control and safety layers and swap the person detector for a drone detector."
           ],
           "list": [
-            "Detector: YOLO11n with one class, drone, trained on a subset of the Seraphim Drone Detection Dataset (CC BY 4.0). Base training is not finished.",
+            "Detector: YOLO11n with one class, drone, trained on a subset of the Seraphim Drone Detection Dataset (CC BY 4.0). Base training is done; fine-tuning on the ASC-2400 is next.",
             "Next: record the ASC-2400 with the Tello camera, fine-tune, and test on recordings the detector never saw.",
             "Ground tests come before any flight. The Tello is to hold a fixed distance, never fly a closing course, and have a manual stop.",
             "Not flown yet."
