@@ -1289,7 +1289,7 @@ window.PORTFOLIO = {
     {
       "id": "paper-futures",
       "title": "Testing futures trading rules without fooling myself",
-      "kicker": "A paper-only trading system that shows where its rules fail.",
+      "kicker": "A first version of a trading system that is meant to learn which of its rules fail. Paper only.",
       "status": "simulation",
       "statusLine": "Paper trading only. No real money, no broker, and no rule has passed my long test.",
       "year": "2026",
@@ -1313,6 +1313,20 @@ window.PORTFOLIO = {
         "Older data is a price proxy, not exchange futures prices. Live prices are delayed about 10 minutes."
       ],
       "explainer": [
+        {
+          "title": "Where this is going",
+          "paras": [
+            "This is the initial idea. I want the program to be designed to keep learning from its errors: notice over time which strategies are winning and which are not, kill the failing ones, and improve itself to become more profitable.",
+            "It does not do all of that yet, and nothing so far shows it is getting more profitable."
+          ],
+          "list": [
+            "Built: each trade gets a plain reason for how it went, in a daily review note.",
+            "Built: any of the 8 newest candidate rules is dropped once it has 50 or more new paper trades and is not in profit. No new trades yet, so none has been dropped.",
+            "Not built: turning the reasons for losses into better rules.",
+            "Not built: finding and testing replacement rules on its own.",
+            "Guardrail I plan to keep: a change counts only if it does better on trades it has never seen, because tuning to past losses is easy to fake."
+          ]
+        },
         {
           "title": "Results",
           "paras": [
@@ -1353,8 +1367,9 @@ window.PORTFOLIO = {
         "body": "I could find rules that win 60 to 70 percent of the time. Most lost money later, and the ones that held earned close to nothing per trade."
       },
       "next": [
-        "Record new paper trades that no rule has seen before.",
-        "Judge each rule only after about 100 of them."
+        "Collect new paper trades and let the drop rule act on them.",
+        "Use the logged loss reasons to propose changes, then test them on unseen trades.",
+        "Search for replacement rules when one is dropped."
       ],
       "links": [
         {
@@ -1368,9 +1383,10 @@ window.PORTFOLIO = {
       ],
       "evidence": [
         {
-          "type": "image",
-          "src": "assets/media/paper-futures/replay.png",
-          "caption": "Replay of Dec 3, 2026: two paper trades. This day was chosen to show two entries and exits; other days lose."
+          "type": "video",
+          "src": "assets/media/paper-futures/replay.mp4",
+          "poster": "assets/media/paper-futures/replay.png",
+          "caption": "Replay of two days, candle by candle: Dec 2 loses $414 on paper, Dec 3 makes $417. Days picked to show both outcomes. These are replays, not a live feed."
         }
       ]
     }
