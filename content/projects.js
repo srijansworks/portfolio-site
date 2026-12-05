@@ -1285,6 +1285,94 @@ window.PORTFOLIO = {
           ]
         }
       ]
+    },
+    {
+      "id": "paper-futures",
+      "title": "Testing futures trading rules without fooling myself",
+      "kicker": "A paper-only trading system that shows where its rules fail.",
+      "status": "simulation",
+      "statusLine": "Paper trading only. No real money, no broker, and no rule has passed my long test.",
+      "year": "2026",
+      "tags": [
+        "Python",
+        "Backtesting",
+        "Simulation"
+      ],
+      "summary": "A Python system reads economic news, runs fixed rules on 5-minute futures candles, and records every paper trade. The main finding is negative: of 30 market and rule pairs tested on 2012 to 2026, none passed. I built it with Claude Code. Claude also picks which rules run each day, while code decides every entry and exit.",
+      "built": [
+        "News check that blocks trading around high-impact releases.",
+        "Paper engine with fees and slippage that replays each day from closed candles.",
+        "Backtests over 14 years, three session windows and a 2026-only search.",
+        "A replay page where the engine only ever sees past candles, with each entry and exit explained."
+      ],
+      "caveatTitle": "What this does not show",
+      "caveats": [
+        "It does not show that any rule makes money.",
+        "Only one replay day, Dec 4, was traded with a plan saved before the market opened.",
+        "Rules were picked after seeing past results, so past days are not a fully blind test.",
+        "Older data is a price proxy, not exchange futures prices. Live prices are delayed about 10 minutes."
+      ],
+      "explainer": [
+        {
+          "title": "Results",
+          "paras": [
+            "R means the result divided by the money risked on a trade."
+          ],
+          "table": {
+            "head": [
+              "Test",
+              "Outcome"
+            ],
+            "rows": [
+              [
+                "30 market and rule pairs, 2012 to 2026",
+                "None passed"
+              ],
+              [
+                "90 combinations across Asia, London and New York",
+                "None passed"
+              ],
+              [
+                "720 rules searched on 2026 for a 60% win rate",
+                "80 looked good Jan to Aug, 8 held after, with tiny profit"
+              ],
+              [
+                "Best 2026 rule, Jan to Aug, then Sep to Dec",
+                "68% wins and +0.066R, then 64% wins and +0.004R"
+              ],
+              [
+                "15 randomly drawn past days in the replay",
+                "2 winning, 7 losing, 6 without a trade"
+              ]
+            ]
+          }
+        }
+      ],
+      "hardest": {
+        "title": "A high win rate is not profit",
+        "body": "I could find rules that win 60 to 70 percent of the time. Most lost money later, and the ones that held earned close to nothing per trade."
+      },
+      "next": [
+        "Record new paper trades that no rule has seen before.",
+        "Judge each rule only after about 100 of them."
+      ],
+      "links": [
+        {
+          "label": "Watch the replay",
+          "url": "paper-futures-replay.html"
+        },
+        {
+          "label": "Source code (GitHub)",
+          "url": "https://github.com/srijansworks/paper-futures"
+        }
+      ],
+      "evidence": [
+        {
+          "type": "image",
+          "src": "assets/media/paper-futures/replay.png",
+          "caption": "Replay of Dec 3, 2026: two paper trades. This day was chosen to show two entries and exits; other days lose."
+        }
+      ]
     }
   ],
   "beyond": {
