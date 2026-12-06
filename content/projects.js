@@ -1377,6 +1377,10 @@ window.PORTFOLIO = {
           "url": "paper-futures-replay.html"
         },
         {
+          "label": "Open the dashboard",
+          "url": "paper-futures-dashboard.html"
+        },
+        {
           "label": "Source code (GitHub)",
           "url": "https://github.com/srijansworks/paper-futures"
         }
