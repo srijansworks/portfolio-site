@@ -48,3 +48,6 @@
  new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;update();}).observe(hero);
  document.addEventListener('visibilitychange',update);
 })();
+
+// Count homepage loads. Nothing is shown to the visitor.
+if(document.body.classList.contains('home'))fetch('/api/visits',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{});
