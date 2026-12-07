@@ -89,6 +89,8 @@ html{scroll-padding-top:110px}body{font-size:16px}.site-header{position:sticky;t
 .home-list{list-style:none;margin:0;padding:0}.home-list li{border-top:1px solid var(--line);padding:16px 0}
 .home-list a{font-weight:700;font-size:17px;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:4px}.home-list a:hover{color:var(--teal)}
 .home-list p{margin:3px 0 0;color:var(--soft);font-size:14px}
+.home h2.home-group{display:flex;align-items:center;gap:10px;color:var(--group)}.home-group:before{content:'';width:10px;height:10px;border-radius:50%;background:var(--group)}
+.home-group.robotics{--group:#127f74}.home-group.vision{--group:#6a4fb3}.home-group.software{--group:#b3561d}
 .home-more summary{border-top:1px solid var(--line);padding:16px 0;color:var(--teal);font-weight:600;cursor:pointer}
 .home .drums-section{grid-template-columns:1fr;gap:32px}
 .home .booking-heading{flex-wrap:wrap}
