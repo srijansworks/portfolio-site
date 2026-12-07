@@ -17,3 +17,4 @@ const projects=vm.runInNewContext(fs.readFileSync(root+'/content/projects.js','u
 for(const p of projects)assert(home.includes(`href="${p.listingUrl||p.page||p.id+'.html'}"`),`homepage missing ${p.id}`);
 assert(home.includes('class="drums-section"')&&home.includes('data-load-calendar'));
 console.log(`Homepage lists all ${projects.length} projects and keeps drums and booking.`);
+assert(/assets\/css\/revamp\.css\?v=[0-9a-f]{8}"/.test(home),'homepage stylesheet must be versioned');

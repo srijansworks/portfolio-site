@@ -80,7 +80,7 @@ html{scroll-padding-top:110px}body{font-size:16px}.site-header{position:sticky;t
 .preview--paper-futures{background:#191919}
 .preview.preview--paper-futures>:is(img,video),.transition-preview.preview--paper-futures>:is(img,video){object-fit:contain}
 /* Homepage: one narrow column, graphic then list. */
-.home main,.home .footer{width:min(640px,calc(100% - 40px));margin-inline:auto}
+.home main{width:min(640px,calc(100% - 40px));margin-inline:auto}
 .home .hero-banner{min-height:0;height:180px;margin:24px 0 36px;padding:0}.home .dot-field{mask-image:none}
 .home h1{font-size:34px;letter-spacing:-.04em;margin:0}.home-intro p{color:var(--soft);margin:6px 0 14px}
 .home-top{position:sticky;top:0;z-index:50;background:#fafbf8ed;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
@@ -99,3 +99,4 @@ html{scroll-padding-top:110px}body{font-size:16px}.site-header{position:sticky;t
 @keyframes home-dot{0%,24%,100%{opacity:.22;box-shadow:inset 0 0 0 1.5px #37cf9c}6%,14%{opacity:1;box-shadow:inset 0 0 0 15px #87ffdb}}
 .home .drums-section{margin-top:44px}
 @media(prefers-reduced-motion:reduce){.home .hero-dot{animation:none!important}}
+.home main{padding-bottom:40px}
