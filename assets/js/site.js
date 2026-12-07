@@ -42,12 +42,19 @@
   frame.src=url.href;frame.title='Book a 30-minute call with Srijan Saha';frame.loading='lazy';frame.referrerPolicy='strict-origin-when-cross-origin';panel.append(frame);
  });
 })();
+// Homepage terminal banner: type the quote once, then show the live visit number.
 (() => {
- const hero=document.querySelector('.hero-banner');if(!hero)return;
- let visible=true;const update=()=>hero.classList.toggle('hero-paused',!visible||document.hidden);
- new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;update();}).observe(hero);
- document.addEventListener('visibilitychange',update);
+ const typed=document.querySelector('[data-typed]');if(!typed)return;
+ const rest=document.querySelector('[data-untyped]'),text=typed.textContent;
+ // The untyped remainder stays invisible in place, so the banner never changes height.
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+  let n=0;const step=()=>{typed.textContent=text.slice(0,n);rest.textContent=text.slice(n);if(n++<text.length)setTimeout(step,45);};
+  step();
+ }
+ const out=document.querySelector('[data-visits]');
+ fetch('/api/visits',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(data=>{
+  if(!data?.labelApproved||!Number.isSafeInteger(data.visits)||data.visits<327)return;
+  out.textContent='visit #'+data.visits.toLocaleString();
+  out.title='Visits, including a configured starting number of 327. Repeated homepage loads count; this is not unique people.';out.hidden=false;
+ }).catch(()=>{});
 })();
-
-// Count homepage loads. Nothing is shown to the visitor.
-if(document.body.classList.contains('home'))fetch('/api/visits',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).catch(()=>{});

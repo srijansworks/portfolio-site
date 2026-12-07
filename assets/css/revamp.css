@@ -81,7 +81,6 @@ html{scroll-padding-top:110px}body{font-size:16px}.site-header{position:sticky;t
 .preview.preview--paper-futures>:is(img,video),.transition-preview.preview--paper-futures>:is(img,video){object-fit:contain}
 /* Homepage: one narrow column, graphic then list. */
 .home main{width:min(640px,calc(100% - 40px));margin-inline:auto}
-.home .hero-banner{min-height:0;height:180px;margin:24px 0 36px;padding:0}.home .dot-field{mask-image:none}
 .home h1{font-size:34px;letter-spacing:-.04em;margin:0}.home-intro p{color:var(--soft);margin:6px 0 14px}
 .home-top{position:sticky;top:0;z-index:50;background:#fafbf8ed;backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
 .home-top div{width:min(640px,calc(100% - 40px));margin-inline:auto;display:flex;flex-wrap:wrap;gap:6px 22px;padding:14px 0;font-size:14px;font-weight:600}
@@ -93,10 +92,15 @@ html{scroll-padding-top:110px}body{font-size:16px}.site-header{position:sticky;t
 .home-more summary{border-top:1px solid var(--line);padding:16px 0;color:var(--teal);font-weight:600;cursor:pointer}
 .home .drums-section{grid-template-columns:1fr;gap:32px}
 .home .booking-heading{flex-wrap:wrap}
-/* Graphic stays visible between waves, with whole dots only. */
-.home .dot-field{width:round(down,100%,30px);height:180px;margin-inline:auto}
-.home .hero-dot{opacity:.22;box-shadow:inset 0 0 0 1.5px #37cf9c;animation-name:home-dot;animation-fill-mode:none}
-@keyframes home-dot{0%,24%,100%{opacity:.22;box-shadow:inset 0 0 0 1.5px #37cf9c}6%,14%{opacity:1;box-shadow:inset 0 0 0 15px #87ffdb}}
 .home .drums-section{margin-top:44px}
-@media(prefers-reduced-motion:reduce){.home .hero-dot{animation:none!important}}
 .home main{padding-bottom:40px}
+/* Terminal banner, set in the same face as my terminal. */
+@font-face{font-family:'JetBrains Mono Site';src:url(../fonts/jetbrains-mono-subset.woff) format('woff');font-display:swap}
+.terminal{background:#0b0d0c;color:#eef4f1;border-radius:10px;margin:24px 0 36px;padding:24px 26px 18px;font:18px/1.65 'JetBrains Mono Site',ui-monospace,Menlo,monospace}
+.terminal p,.terminal blockquote{margin:0}.terminal-prompt{color:#87ffdb;font-size:14px;margin-bottom:12px!important}
+.terminal .terminal-visits{text-align:right;font-size:13px;color:#8d9a95;margin-top:14px}
+.terminal [data-untyped]{visibility:hidden}.terminal-cursor{color:#87ffdb;display:inline-block;width:0;animation:blink 1.1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+@media(max-width:700px){.terminal{font-size:15px;padding:20px 18px 14px}}
+@media(prefers-reduced-motion:reduce){.terminal-cursor{animation:none}}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
