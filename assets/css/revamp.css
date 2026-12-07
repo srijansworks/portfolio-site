@@ -106,3 +106,4 @@ html{scroll-padding-top:110px}body{font-size:16px}.site-header{position:sticky;t
 @media(max-width:700px){.terminal{font-size:15px;padding:20px 18px 14px}}
 @media(prefers-reduced-motion:reduce){.terminal-cursor{animation:none}}
 .sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.home .toolkit .stack{grid-template-columns:repeat(2,minmax(0,1fr))}.home .toolkit{padding-top:0;margin-bottom:0}.home .toolkit h2{margin-top:0}
