@@ -18,6 +18,6 @@ for(const p of projects)assert(home.includes(`href="${p.listingUrl||p.page||p.id
 assert(home.includes('class="drums-section"')&&home.includes('data-load-calendar'));
 console.log(`Homepage lists all ${projects.length} projects and keeps drums and booking.`);
 assert(/assets\/css\/revamp\.css\?v=[0-9a-f]{8}"/.test(home),'homepage stylesheet must be versioned');
-assert(home.includes('Jack of all trades, Master of None. But often better than a master of one.'));
+assert(home.includes('Be a jack of all trades and a master of some. Never a master of none.'));
 assert(home.includes('data-visits hidden'),'visit number stays hidden until a live response');
 assert(/assets\/js\/site\.js\?v=[0-9a-f]{8}"/.test(home),'homepage script must be versioned');
