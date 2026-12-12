@@ -47,10 +47,9 @@
  const typed=document.querySelector('[data-typed]');if(!typed)return;
  const rest=document.querySelector('[data-untyped]'),text=typed.textContent;
  // The untyped remainder stays invisible in place, so the banner never changes height.
- if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
-  let n=0;const step=()=>{typed.textContent=text.slice(0,n);rest.textContent=text.slice(n);if(n++<text.length)setTimeout(step,45);};
-  step();
- }
+ // Types even with Reduce Motion on: text appearing in place is not movement. The cursor blink still stops.
+ let n=0;const step=()=>{typed.textContent=text.slice(0,n);rest.textContent=text.slice(n);if(n++<text.length)setTimeout(step,45);};
+ step();
  const out=document.querySelector('[data-visits]');
  fetch('/api/visits',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'}).then(r=>r.ok?r.json():null).then(data=>{
   if(!data?.labelApproved||!Number.isSafeInteger(data.visits)||data.visits<327)return;
