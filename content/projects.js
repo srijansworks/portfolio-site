@@ -640,6 +640,7 @@ window.PORTFOLIO = {
     {
       "id": "buildbase",
       "title": "BuildBase",
+      "page": "https://buildbase-delta.vercel.app",
       "kicker": "A platform for learning engineering by building projects.",
       "status": "built",
       "statusLine": "Built and live.",
@@ -665,7 +666,7 @@ window.PORTFOLIO = {
       "links": [
         {
           "label": "Open BuildBase",
-          "url": "https://buildbase-learn.netlify.app"
+          "url": "https://buildbase-delta.vercel.app"
         }
       ]
     },

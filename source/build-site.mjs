@@ -29,7 +29,6 @@ const previews={
  scene:`<div class="scene-preview"><span class="scene-kick">Built at VexoHacks 2026</span><strong>SCENE<span>.</span></strong><p>A second brain with hands.<br>It asks first.</p>${shot('assets/scene/rayban.png','Scene smart glasses hero artwork')}<span class="scene-credit">Errand agent and phone app</span></div>`,
  'pan-tilt-pid-sim':`<img class="preview-fallback" src="${media}pan-tilt-pid-sim-1.jpg" alt="Actual PID simulator"><canvas data-pid-preview aria-label="Live PID simulation using the original demo model and renderer"></canvas>`,
  'lunar-rl':`<div class="lunar-pair"><div>${video(media+'lunar-rl-ppo.mp4',media+'lunar-rl-ppo.jpg')}<span>Trained PPO</span></div><div>${video(media+'lunar-rl-random.mp4',media+'lunar-rl-random.jpg')}<span>Random baseline</span></div></div>`,
- buildbase:shot(media+'buildbase-front.jpg','BuildBase front page: learn engineering by building real things'),
  'eeg-decoder-lab':shot(media+'eeg-decoder-lab-fig2.png','EEG decoder result: 97% of 144 trials classified correctly'),
  'maritime-search-simulation':`<img class="preview-fallback" src="${media}maritime-search-simulation-1.jpg" alt="Maritime search simulation"><canvas data-maritime-preview aria-label="Original simulation: three drones search for boats using a shared map"></canvas><span class="map-caption">3 drones / shared map</span><span class="map-readout" data-map-readout></span>`,
  'cloud-chamber-tracks':video(media+'cloud-chamber/annotated-preview.mp4',media+'cloud-chamber/annotated-poster.jpg'),
